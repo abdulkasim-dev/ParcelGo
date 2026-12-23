@@ -1,22 +1,22 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Send Luggage from USA to India | NoBag by ParcelGo Global',
-  description: 'Flying from the USA to India with extra luggage? Send eligible bags separately with NoBag by ParcelGo Global. Travel lighter with door-to-door baggage logistics.',
+  title: 'USA to India Luggage Delivery (Airport-to-Destination) | NoBag by ParcelGo',
+  description: 'Flying from the USA to India and travelling onward to another Indian city? Collect your luggage after customs at your Indian arrival airport and let NoBag by ParcelGo deliver eligible bags onward.',
   alternates: {
     canonical: 'https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india',
   },
   openGraph: {
-    title: 'Send Luggage from USA to India | NoBag by ParcelGo Global',
-    description: "Flying to India? Don't carry every extra bag. Send eligible luggage separately with NoBag by ParcelGo Global.",
+    title: 'USA to India Luggage Delivery | NoBag by ParcelGo',
+    description: "You fly to India. Your bags take the road ahead. Hand over eligible luggage after customs at approved Indian arrival airports for onward delivery.",
     url: 'https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india',
     type: 'website',
     siteName: 'ParcelGo Global',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Send Luggage from USA to India | NoBag',
-    description: "Travel lighter. Send eligible luggage separately from the USA to India with NoBag by ParcelGo Global.",
+    title: 'USA to India Luggage Delivery | NoBag by ParcelGo',
+    description: "Land in India, collect your luggage and clear customs, hand eligible bags to authorised ParcelGo staff, and travel onward lighter.",
   },
   robots: {
     index: true,
@@ -373,7 +373,7 @@ export default function USAtoIndiaPage() {
   ` }} />
       <div dangerouslySetInnerHTML={{ __html: `
 
-  <div class="topbar">NoBag by ParcelGo Global · Travel light. We handle the rest.</div>
+  <div class="topbar">NoBag by ParcelGo · You fly to India. Your bags take the road ahead.</div>
 
   <header>
     <div class="wrap nav">
@@ -394,30 +394,30 @@ export default function USAtoIndiaPage() {
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">USA → INDIA · NOBAG</span>
-          <h1>Send luggage from the USA to India.</h1>
-          <p>Flying to India with more luggage than you want to carry? Send eligible bags separately with NoBag by ParcelGo Global — and make the journey lighter.</p>
+          <span class="eyebrow">USA → INDIA · NOBAG BY PARCELGO</span>
+          <h1>You fly to India. Your bags take the road ahead.</h1>
+          <p>Landing at Mumbai, Delhi, Bengaluru or Hyderabad from the USA and continuing to another Indian city? After you collect your luggage and complete customs formalities, hand eligible bags to authorised ParcelGo staff for onward delivery.</p>
           <div class="hero-actions">
-            <a class="btn btn-light btn-wide" href="https://www.parcelgoglobal.com/nobag">Book NoBag →</a>
-            <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.38);background:transparent" href="#plan">Plan your luggage</a>
+            <a class="btn btn-light btn-wide" href="https://www.parcelgoglobal.com/nobag">Check my route →</a>
+            <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.38);background:transparent" href="#how-it-works">How handover works</a>
           </div>
           <div class="trustline">
-            <span>✓ Door-to-door logistics</span>
-            <span>✓ International shipping</span>
-            <span>✓ ParcelGo support</span>
+            <span>✓ Authorised airport handover</span>
+            <span>✓ Post-customs collection</span>
+            <span>✓ Onward India delivery</span>
           </div>
         </div>
 
         <aside class="hero-card" aria-label="NoBag route overview">
-          <div class="mini">Your luggage can travel separately</div>
-          <h2>You take the flight.<br>Your extra bags don't have to.</h2>
+          <div class="mini">Airport-to-destination luggage delivery</div>
+          <h2>Land in India.<br>Continue without the suitcases.</h2>
           <div class="route">
-            <div><small>From</small><strong>United States</strong></div>
+            <div><small>Arrival Gateway</small><strong>Mumbai / Delhi / BLR</strong></div>
             <div class="arrow">→</div>
-            <div><small>To</small><strong>India</strong></div>
+            <div><small>Onward Destination</small><strong>Ahmedabad / Pune / Jaipur</strong></div>
           </div>
-          <p style="color:#667085">Start with your actual journey and luggage details. The live NoBag booking page handles the order.</p>
-          <a class="btn btn-primary" style="width:100%;margin-top:10px" href="https://www.parcelgoglobal.com/nobag">Get started →</a>
+          <p style="color:#667085">Note: NoBag does not collect bags in the USA or intercept airline-checked luggage. You collect your bags after customs and hand them to authorised ParcelGo staff.</p>
+          <a class="btn btn-primary" style="width:100%;margin-top:10px" href="https://www.parcelgoglobal.com/nobag">Check availability →</a>
         </aside>
       </div>
     </section>
@@ -515,20 +515,19 @@ export default function USAtoIndiaPage() {
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">How NoBag works</div>
-          <h2>Five steps to a lighter journey.</h2>
-          <p class="lead">The order itself is completed through the original NoBag booking page.</p>
+          <h2>Four clear steps from Indian arrival to final destination.</h2>
+          <p class="lead">Every handover happens only after you personally collect your bags and complete required airport and customs formalities.</p>
         </div>
 
-        <div class="steps">
-          <div class="step"><h3>Tell us your journey</h3><p>Start with where the luggage is moving from and where it needs to go.</p></div>
-          <div class="step"><h3>Add luggage details</h3><p>Provide the required shipment information accurately.</p></div>
-          <div class="step"><h3>Review the price</h3><p>The booking flow determines the applicable service and charges from the details entered.</p></div>
-          <div class="step"><h3>Book NoBag</h3><p>Complete your order through ParcelGo's original NoBag booking system.</p></div>
-          <div class="step"><h3>Travel lighter</h3><p>Your eligible luggage can move separately while you focus on the journey.</p></div>
+        <div class="steps" style="grid-template-columns:repeat(4,1fr)">
+          <div class="step"><h3>Land in India</h3><p>Arrive at an approved Indian gateway airport (e.g., Mumbai, Delhi, Bengaluru, or Hyderabad).</p></div>
+          <div class="step"><h3>Collect &amp; clear customs</h3><p>Collect your checked luggage from the carousel and complete all required airline and customs formalities.</p></div>
+          <div class="step"><h3>Authorised handover</h3><p>Hand eligible bags to authorised ParcelGo staff at the approved airport collection point.</p></div>
+          <div class="step"><h3>Continue your journey</h3><p>Travel onward by domestic flight, train, or road while ParcelGo delivers your bags to your destination city.</p></div>
         </div>
 
         <div style="margin-top:32px">
-          <a class="btn btn-primary" href="https://www.parcelgoglobal.com/nobag">Book on the NoBag page →</a>
+          <a class="btn btn-primary" href="https://www.parcelgoglobal.com/nobag">Check my route →</a>
         </div>
       </div>
     </section>
@@ -573,40 +572,28 @@ export default function USAtoIndiaPage() {
       <div class="wrap faq">
         <div class="section-head">
           <div class="kicker">Quick answers</div>
-          <h2>USA to India luggage shipping FAQs</h2>
+          <h2>USA to India airport-to-destination luggage FAQs</h2>
         </div>
 
         <details open>
-          <summary>Can I send luggage from the USA to India instead of carrying it on my flight?</summary>
-          <p>NoBag is designed for travellers who want to move eligible luggage separately from their own air journey. Enter your journey and luggage details on the NoBag booking page to check the available option for your shipment.</p>
+          <summary>Does NoBag pick up luggage from my home in the USA?</summary>
+          <p>No. In this phase, NoBag by ParcelGo operates strictly as an airport-to-destination service in India. You fly with your bags to India, collect them after customs, and hand eligible bags to authorised ParcelGo staff at the arrival airport.</p>
         </details>
         <details>
-          <summary>Can I send luggage to a city different from where I land?</summary>
-          <p>Enter the final destination in the booking process so serviceability and applicable charges can be determined for the required route.</p>
+          <summary>Can NoBag remove my bags from my airline's through-checked baggage?</summary>
+          <p>No. Always check with your operating airline whether your bags are checked through to your final destination. ParcelGo accepts luggage only after you personally collect it and complete required customs formalities.</p>
         </details>
         <details>
-          <summary>Can families use NoBag?</summary>
-          <p>Yes. Families can explore NoBag when they have additional eligible luggage or belongings they would prefer to move separately.</p>
+          <summary>Which Indian arrival airports and destinations are supported?</summary>
+          <p>Service is available only on approved, serviceable Indian arrival gateways and destination PIN codes. Enter your arrival airport and destination PIN code on the NoBag route checker to confirm feasibility.</p>
         </details>
         <details>
-          <summary>Is NoBag only for NRIs?</summary>
-          <p>No. The service is built around the luggage need, not nationality. Travellers heading to India can explore NoBag where the route and shipment are serviceable.</p>
-        </details>
-        <details>
-          <summary>Can I use NoBag for wedding or festival travel?</summary>
-          <p>Yes, subject to the items being permitted for shipment. Wedding clothing, gifts and additional personal belongings can make these journeys especially luggage-heavy.</p>
-        </details>
-        <details>
-          <summary>Should I book before reaching the airport?</summary>
-          <p>Planning ahead is recommended. Available options depend on your route, destination, luggage, timing and applicable shipment rules.</p>
+          <summary>When can I pay and confirm my booking?</summary>
+          <p>Payment is collected only after your route, handover window, and destination PIN code pass serviceability checks. Unsupported routes are routed for manual operations review.</p>
         </details>
         <details>
           <summary>Can I send anything I want?</summary>
-          <p>No. All shipments are subject to applicable restrictions, prohibited-item rules, customs requirements and service conditions. Confirm questionable items before booking.</p>
-        </details>
-        <details>
-          <summary>How do I get my NoBag price?</summary>
-          <p>Use the original ParcelGo NoBag booking page and enter the required journey and luggage information.</p>
+          <p>No. All shipments are screened and remain subject to applicable aviation, customs, restricted-item, and carrier rules.</p>
         </details>
       </div>
     </section>
@@ -664,7 +651,60 @@ export default function USAtoIndiaPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: "{\n    \"@context\":\"https://schema.org\",\n    \"@graph\":[\n      {\n        \"@type\":\"WebPage\",\n        \"@id\":\"https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india#webpage\",\n        \"url\":\"https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india\",\n        \"name\":\"Send Luggage from USA to India | NoBag by ParcelGo Global\",\n        \"description\":\"A travel-focused guide and booking pathway for sending eligible luggage separately from the USA to India with NoBag by ParcelGo Global.\",\n        \"isPartOf\":{\"@id\":\"https://www.parcelgoglobal.com/#website\"},\n        \"about\":{\"@id\":\"https://www.parcelgoglobal.com/#organization\"}\n      },\n      {\n        \"@type\":\"Organization\",\n        \"@id\":\"https://www.parcelgoglobal.com/#organization\",\n        \"name\":\"ParcelGo Global\",\n        \"url\":\"https://www.parcelgoglobal.com/\",\n        \"email\":\"corporate@parcelgoglobal.com\",\n        \"telephone\":\"+91-89763-23555\",\n        \"address\":{\n          \"@type\":\"PostalAddress\",\n          \"streetAddress\":\"26, Horniman Circle Chambers, SA Brelvi Road, Fort\",\n          \"addressLocality\":\"Mumbai\",\n          \"postalCode\":\"400001\",\n          \"addressCountry\":\"IN\"\n        }\n      },\n      {\n        \"@type\":\"FAQPage\",\n        \"mainEntity\":[\n          {\n            \"@type\":\"Question\",\n            \"name\":\"Can I send luggage from the USA to India instead of carrying it on my flight?\",\n            \"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"NoBag is designed for travellers who want to move eligible luggage separately from their own air journey. Enter your journey and luggage details on the NoBag booking page to check the available option for your shipment.\"}\n          },\n          {\n            \"@type\":\"Question\",\n            \"name\":\"Can I send luggage to a city different from where I land?\",\n            \"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Enter the destination during the NoBag booking process so serviceability and applicable charges can be determined.\"}\n          },\n          {\n            \"@type\":\"Question\",\n            \"name\":\"Is NoBag only for NRIs?\",\n            \"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. NoBag is designed around the luggage problem, not nationality. Travellers to India who need an eligible luggage-forwarding solution can explore the service.\"}\n          },\n          {\n            \"@type\":\"Question\",\n            \"name\":\"Should I book NoBag before reaching the airport?\",\n            \"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Planning ahead is recommended because available options depend on the journey, destination, luggage and timing.\"}\n          },\n          {\n            \"@type\":\"Question\",\n            \"name\":\"Can I send anything I want?\",\n            \"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Shipments remain subject to applicable restrictions, prohibited-item rules, customs requirements and service conditions.\"}\n          }\n        ]\n      },\n      {\n        \"@type\":\"BreadcrumbList\",\n        \"itemListElement\":[\n          {\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.parcelgoglobal.com/\"},\n          {\"@type\":\"ListItem\",\"position\":2,\"name\":\"NoBag\",\"item\":\"https://www.parcelgoglobal.com/nobag\"},\n          {\"@type\":\"ListItem\",\"position\":3,\"name\":\"Send Luggage from USA to India\",\"item\":\"https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india\"}\n        ]\n      }\n    ]\n  }"
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": "https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india#webpage",
+                "url": "https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india",
+                "name": "USA to India Luggage Delivery (Airport-to-Destination) | NoBag by ParcelGo",
+                "description": "Airport-to-destination luggage delivery for USA-to-India passengers after arrival, baggage collection, and customs clearance.",
+                "isPartOf": { "@id": "https://www.parcelgoglobal.com/#website" },
+                "about": { "@id": "https://www.parcelgoglobal.com/#organization" }
+              },
+              {
+                "@type": "Service",
+                "name": "NoBag by ParcelGo — USA to India Airport-to-Destination Luggage Delivery",
+                "serviceType": "Airport-to-destination luggage delivery",
+                "provider": {
+                  "@type": "Organization",
+                  "name": "ParcelGo Global",
+                  "url": "https://www.parcelgoglobal.com/",
+                  "telephone": "+91-89763-23555"
+                },
+                "areaServed": { "@type": "Country", "name": "India" }
+              },
+              {
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "Does NoBag pick up luggage from my home in the USA?",
+                    "acceptedAnswer": { "@type": "Answer", "text": "No. In this phase, NoBag by ParcelGo operates strictly as an airport-to-destination service in India. You fly with your bags to India, collect them after customs, and hand eligible bags to authorised ParcelGo staff at the arrival airport." }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Can NoBag remove my bags from my airline's through-checked baggage?",
+                    "acceptedAnswer": { "@type": "Answer", "text": "No. Always check with your operating airline whether your bags are checked through to your final destination. ParcelGo accepts luggage only after you personally collect it and complete required customs formalities." }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "When can I pay and confirm my booking?",
+                    "acceptedAnswer": { "@type": "Answer", "text": "Payment is collected only after your route, handover window, and destination PIN code pass serviceability checks." }
+                  }
+                ]
+              },
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.parcelgoglobal.com/" },
+                  { "@type": "ListItem", "position": 2, "name": "NoBag", "item": "https://www.parcelgoglobal.com/nobag" },
+                  { "@type": "ListItem", "position": 3, "name": "USA to India Luggage Delivery", "item": "https://www.parcelgoglobal.com/nobag/send-luggage-usa-to-india" }
+                ]
+              }
+            ]
+          })
         }}
       />
     </>

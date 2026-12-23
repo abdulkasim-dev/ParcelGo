@@ -407,6 +407,57 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
+        {/* NoBag Onward Luggage Cross-Link for Indian Arrival Gateways */}
+        {['mumbai', 'delhi', 'bangalore', 'hyderabad'].includes(airport.slug) && (
+          <section className="py-10 bg-white border-t border-slate-200/60">
+            <div className="container-lg">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700 mb-1">
+                    NoBag by ParcelGo · Airport-to-Destination
+                  </p>
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-['Poppins'] mb-2">
+                    Landing at {airport.name} and travelling onward?
+                  </h2>
+                  <p className="text-sm text-slate-600 max-w-2xl">
+                    After collecting your luggage and clearing customs at {airport.city}, hand eligible bags to authorised ParcelGo staff for onward delivery to your destination city.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3 shrink-0">
+                  {airport.slug === 'mumbai' && (
+                    <>
+                      <Link href="/nobag/mumbai-airport-to-ahmedabad-luggage-delivery" className="px-4 py-2.5 rounded-xl bg-[#071d49] text-white text-xs sm:text-sm font-bold hover:bg-[#0c2d67] transition-colors">
+                        Mumbai → Ahmedabad
+                      </Link>
+                      <Link href="/nobag/mumbai-airport-to-pune-luggage-delivery" className="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold hover:border-blue-600 transition-colors">
+                        Mumbai → Pune
+                      </Link>
+                    </>
+                  )}
+                  {airport.slug === 'delhi' && (
+                    <>
+                      <Link href="/nobag/delhi-airport-to-jaipur-luggage-delivery" className="px-4 py-2.5 rounded-xl bg-[#071d49] text-white text-xs sm:text-sm font-bold hover:bg-[#0c2d67] transition-colors">
+                        Delhi → Jaipur
+                      </Link>
+                      <Link href="/nobag/delhi-airport-to-chandigarh-luggage-delivery" className="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold hover:border-blue-600 transition-colors">
+                        Delhi → Chandigarh
+                      </Link>
+                    </>
+                  )}
+                  {airport.slug === 'bangalore' && (
+                    <Link href="/nobag/bengaluru-airport-to-kochi-luggage-delivery" className="px-4 py-2.5 rounded-xl bg-[#071d49] text-white text-xs sm:text-sm font-bold hover:bg-[#0c2d67] transition-colors">
+                      Bengaluru → Kochi
+                    </Link>
+                  )}
+                  <Link href="/nobag" className="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold hover:border-blue-600 transition-colors">
+                    Explore NoBag →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* ── BOTTOM WHATSAPP EMERGENCY CTA ── */}
         <section className="py-12 sm:py-16 bg-slate-50">
           <div className="container-lg">

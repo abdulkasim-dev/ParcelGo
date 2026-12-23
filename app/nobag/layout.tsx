@@ -2,21 +2,21 @@ import type { Metadata } from 'next'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
 
 export const metadata: Metadata = {
-  title: 'ParcelGo — Carry no Baggage. | Excess Baggage Forwarding from Any Indian Airport',
-  description: "Landed in India with excess baggage or a bag for someone else? Hand it off at arrivals — at any major Indian airport — and ParcelGo delivers it anywhere in India by surface or air.",
+  title: 'NoBag by ParcelGo — You Fly to India. Your Bags Take the Road Ahead.',
+  description: "Arriving at an Indian airport and travelling onward to another city? After you collect your luggage and complete customs formalities, hand eligible bags to authorised ParcelGo staff for onward delivery.",
   alternates: {
     canonical: 'https://www.parcelgoglobal.com/nobag',
   },
   openGraph: {
-    title: 'ParcelGo — Carry no Baggage.',
-    description: "Hand off your excess or connecting-flight baggage at arrivals. ParcelGo delivers it anywhere in India — to you, or to whoever it's really for.",
+    title: 'NoBag by ParcelGo — India Arrival. Luggage Delivered Onward.',
+    description: "You fly to India. Your bags take the road ahead. Hand over eligible bags after customs clearance at approved Indian arrival airports for onward delivery.",
     url: 'https://www.parcelgoglobal.com/nobag',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ParcelGo — Carry no Baggage.',
-    description: "Excess or connecting-flight baggage forwarded anywhere in India. Pickup at Mumbai, Delhi, Bengaluru, Hyderabad arrivals.",
+    title: 'NoBag by ParcelGo — India Arrival. Luggage Delivered Onward.',
+    description: "Airport-to-destination luggage delivery in India after arrival, baggage collection, and customs clearance.",
   },
 }
 

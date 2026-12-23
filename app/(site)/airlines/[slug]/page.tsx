@@ -260,6 +260,35 @@ export default async function AirlinePage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
         </section>
+
+        {/* NoBag India Arrival Cross-Link */}
+        {['air-india', 'united-airlines', 'air-canada', 'emirates', 'qatar-airways', 'delta-air-lines'].includes(airline.slug) && (
+          <section className="py-10 bg-white border-t border-slate-200/60">
+            <div className="container-lg max-w-4xl mx-auto px-4">
+              <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div>
+                  <div className="text-xs font-extrabold uppercase tracking-widest text-blue-300 mb-1">
+                    NoBag by ParcelGo · India Arrivals
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold font-['Poppins'] mb-1">
+                    Flying {airline.name} to India with an onward domestic leg?
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+                    If your bags aren&apos;t checked through, collect them after customs at your Indian arrival airport and let ParcelGo deliver eligible bags onward.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 shrink-0">
+                  <Link
+                    href={airline.slug === 'air-canada' ? '/nobag/canada-to-india-luggage-delivery' : '/nobag/us-to-india-luggage-delivery'}
+                    className="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold hover:bg-blue-50 transition-colors"
+                  >
+                    Check NoBag routes →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
       </main>
     </>
   )

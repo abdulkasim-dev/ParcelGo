@@ -205,6 +205,93 @@ const nextConfig: NextConfig = {
         destination: '/services',
         permanent: true,
       },
+      // ─── Legacy NoBag Diwali Pages → Model A Evergreen Hubs & Corridors ──────
+      {
+        source: '/nobag/new-york-to-india-diwali-luggage',
+        destination: '/nobag/new-york-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/new-york-to-mumbai-diwali-luggage',
+        destination: '/nobag/new-york-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/newark-to-india-diwali-luggage',
+        destination: '/nobag/new-york-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/newark-to-mumbai-diwali-luggage',
+        destination: '/nobag/new-york-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/chicago-to-india-diwali-luggage',
+        destination: '/nobag/chicago-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/chicago-to-mumbai-diwali-luggage',
+        destination: '/nobag/chicago-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/san-francisco-to-india-diwali-luggage',
+        destination: '/nobag/us-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/san-francisco-to-mumbai-diwali-luggage',
+        destination: '/nobag/us-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/los-angeles-to-india-diwali-luggage',
+        destination: '/nobag/us-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/toronto-to-india-diwali-luggage',
+        destination: '/nobag/toronto-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/toronto-to-mumbai-diwali-luggage',
+        destination: '/nobag/toronto-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/vancouver-to-india-diwali-luggage',
+        destination: '/nobag/canada-to-india-luggage-delivery',
+        permanent: true,
+      },
+      {
+        source: '/nobag/vancouver-to-mumbai-diwali-luggage',
+        destination: '/nobag/canada-to-india-luggage-delivery',
+        permanent: true,
+      },
+      // Off-market / seasonal non-US-Canada Diwali pages → /nobag
+      { source: '/nobag/abu-dhabi-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/ajman-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/al-ain-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/auckland-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/birmingham-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/brisbane-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/dammam-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/doha-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/dubai-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/jeddah-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/kuwait-city-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/london-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/manama-bahrain-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/manchester-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/melbourne-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/muscat-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/riyadh-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/sharjah-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/singapore-to-india-diwali-luggage', destination: '/nobag', permanent: true },
+      { source: '/nobag/sydney-to-india-diwali-luggage', destination: '/nobag', permanent: true },
       // ─── Catch-all: any remaining .html page (strips the extension) ──────────
       // This handles any .html URL not explicitly listed above
       /* {

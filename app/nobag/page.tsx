@@ -692,14 +692,14 @@ export default function NobagPage() {
             <div className="grid lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ffd60a] mb-3">
-                  AIRPORT ARRIVAL · PAN-INDIA DELIVERY
+                  NOBAG BY PARCELGO · AIRPORT-TO-DESTINATION
                 </p>
                 <h1 className="font-['Poppins'] text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight mb-4">
-                  Carry no <span className="text-[#ffd60a]">baggage.</span>
+                  You fly to India. <span className="text-[#ffd60a]">Your bags take the road ahead.</span>
                 </h1>
                 <div className="w-14 h-[3px] bg-[#ffd60a] rounded-full mb-5" />
                 <p className="text-slate-200 text-sm sm:text-base max-w-lg leading-relaxed mb-7">
-                  Landed in India with a connecting domestic flight and less baggage allowance than you started with? Or carrying a bag that isn&apos;t really yours to keep? Hand it off at arrivals — we deliver it anywhere in India.
+                  Arriving at Mumbai, Delhi, Bengaluru, or another approved Indian gateway and travelling onward to another city? After you collect your luggage and complete customs formalities, hand eligible bags to authorised ParcelGo staff for onward delivery.
                 </p>
                 <div className="flex flex-wrap gap-3 mb-6">
                   <a
