@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { airlines, getAirlineBySlug } from '@/data/airlines'
+import FaqAccordion from '@/components/FaqAccordion'
 
 export async function generateStaticParams() {
   return airlines.map(a => ({ slug: a.slug }))
@@ -67,137 +68,198 @@ export default async function AirlinePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="hero-gradient pt-20">
-        <div className="container-lg py-16 text-white max-w-4xl mx-auto">
-          <div className="text-sm text-blue-300 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link><span className="mx-2">›</span>
-            <Link href="/airlines" className="hover:text-white transition-colors">Airlines</Link><span className="mx-2">›</span>
-            <span className="text-white">{airline.name}</span>
-          </div>
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-xs font-bold px-3 py-1.5 rounded-full mb-6 text-blue-200">
-            ✈️ Airline Baggage &amp; Cabin Lost Property: {airline.iata} ({airline.baggageSystem})
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-['Poppins'] mb-6 leading-tight">
-            {airline.name} Lost Baggage &amp; Cabin Lost Property Guide
-          </h1>
-          <p className="text-lg text-blue-100 max-w-3xl leading-relaxed">
-            {airline.description}
-          </p>
-        </div>
-      </div>
 
-      <main id="main-content" className="py-12 bg-slate-50">
-        <div className="container-lg max-w-4xl mx-auto px-4">
-          {/* Quick Contact & Details Grid */}
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-10">
-            <h2 className="text-xl font-bold font-['Poppins'] text-slate-900 mb-6 flex items-center gap-2">
-              <i className="fas fa-clipboard-check text-blue-600" />
-              Official {airline.name} Baggage Contacts &amp; Resolution Desks
-            </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs text-slate-500 font-semibold block uppercase">Baggage Helpline</span>
-                <span className="font-bold text-slate-900 text-base">{airline.baggagePhone}</span>
-              </div>
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs text-slate-500 font-semibold block uppercase">Tracing System</span>
-                <span className="font-bold text-blue-700 text-base">{airline.baggageSystem} (PIR Reference)</span>
-              </div>
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs text-slate-500 font-semibold block uppercase">Primary Hubs</span>
-                <span className="font-semibold text-slate-800 text-xs">{airline.hubAirports.join(', ')}</span>
-              </div>
+      {/* ── HERO ── */}
+      <section className="relative pt-16 min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex items-center overflow-hidden bg-[#04214d]">
+        <img
+          src="/Sunlit Cargo Aircraft at Modern Airport.png"
+          alt={`${airline.name} baggage recovery operations`}
+          fetchPriority="high"
+          className="absolute top-16 inset-x-0 bottom-0 w-full h-[calc(100%-4rem)] object-cover object-right"
+        />
+
+        <div className="w-full px-5 sm:px-10 lg:px-20 relative z-10 py-12 sm:py-16 text-white">
+          <div className="max-w-2xl">
+            <div className="text-xs sm:text-sm text-slate-200 mb-5">
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <span className="mx-2">›</span>
+              <Link href="/airlines" className="hover:text-white transition-colors">Airlines</Link>
+              <span className="mx-2">›</span>
+              <span className="text-white font-semibold">{airline.name}</span>
             </div>
-
-            <div className="mt-6 pt-6 border-t border-slate-100 flex flex-wrap gap-4 items-center justify-between">
-              <div className="text-xs text-slate-500">
-                Official Tracking Portal:{' '}
-                <a href={airline.portalUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">
-                  {airline.name} Online Tracing System
-                </a>
-              </div>
+            <div className="inline-flex items-center gap-2 bg-[#04214d]/75 border border-white/25 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5 text-[#ffd60a] backdrop-blur-xs">
+              <i className="fas fa-plane text-xs" />
+              <span>{airline.iata} · {airline.baggageSystem}</span>
+            </div>
+            <h1 className="font-['Poppins'] text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-tight mb-4 drop-shadow-sm">
+              {airline.name} Lost Baggage &amp; Cabin Lost Property Guide
+            </h1>
+            <div className="w-14 h-[3px] bg-[#ffd60a] rounded-full mb-5" />
+            <p className="text-slate-100 text-sm sm:text-base max-w-xl leading-relaxed mb-7 drop-shadow-sm">
+              {airline.description}
+            </p>
+            <div className="flex flex-wrap gap-3">
               <a
                 href={`https://wa.me/918976323555?text=Hi%20ParcelGo,%20I%20need%20help%20recovering%20my%20baggage%20from%20${encodeURIComponent(airline.name)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-xs inline-flex items-center gap-2"
+                className="inline-flex items-center gap-2 bg-[#0d8a4e] hover:bg-[#0a7140] text-white font-semibold text-sm px-6 py-3 rounded-lg transition-colors shadow-xs"
               >
-                <i className="fab fa-whatsapp" />
-                <span>WhatsApp Baggage Help Desk</span>
+                <i className="fab fa-whatsapp text-base" /> WhatsApp Baggage Help Desk
+              </a>
+              <a
+                href={airline.portalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#ffd60a] hover:bg-[#f5cb00] text-[#04214d] font-bold text-sm px-6 py-3 rounded-lg transition-colors shadow-xs"
+              >
+                Official Tracing Portal <i className="fas fa-external-link-alt text-xs" />
               </a>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Step-by-Step Claim Process */}
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-10">
-            <h2 className="text-xl font-bold font-['Poppins'] text-slate-900 mb-6">
-              How to Claim Delayed Luggage or Cabin-Left Items on {airline.name}
-            </h2>
-            <div className="space-y-6">
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center shrink-0">1</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">File a Property Irregularity Report (PIR) Immediately</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
+      <main id="main-content" className="bg-[#f8fafc]">
+        {/* ── OFFICIAL CONTACTS & RESOLUTION DESKS ── */}
+        <section className="py-14 sm:py-16">
+          <div className="container-lg">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 border-t-4 border-t-[#0044cc] shadow-sm mb-10">
+              <div className="mb-6">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0044cc] mb-2">Airline Resolution Desk</p>
+                <div className="w-10 h-[3px] bg-[#ffd60a] rounded-full mb-3" />
+                <h2 className="text-xl sm:text-2xl font-bold font-['Poppins'] text-[#04214d] flex items-center gap-2.5">
+                  <i className="fas fa-clipboard-check text-[#0044cc]" />
+                  <span>Official {airline.name} Baggage Contacts &amp; Resolution Desks</span>
+                </h2>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
+                <div className="p-4 bg-[#f4f7fe] rounded-xl border border-blue-100/80">
+                  <span className="text-[11px] text-slate-500 font-bold block uppercase tracking-wider mb-1">Baggage Helpline</span>
+                  <span className="font-bold text-[#04214d] text-base">{airline.baggagePhone}</span>
+                </div>
+                <div className="p-4 bg-[#f4f7fe] rounded-xl border border-blue-100/80">
+                  <span className="text-[11px] text-slate-500 font-bold block uppercase tracking-wider mb-1">Tracing System</span>
+                  <span className="font-bold text-[#0044cc] text-base">{airline.baggageSystem} (PIR Reference)</span>
+                </div>
+                <div className="p-4 bg-[#f4f7fe] rounded-xl border border-blue-100/80">
+                  <span className="text-[11px] text-slate-500 font-bold block uppercase tracking-wider mb-1">Primary Hubs</span>
+                  <span className="font-semibold text-[#04214d] text-xs leading-relaxed block">{airline.hubAirports.join(', ')}</span>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-6 border-t border-slate-100 flex flex-wrap gap-4 items-center justify-between">
+                <div className="text-xs text-slate-600">
+                  Official Tracking Portal:{' '}
+                  <a href={airline.portalUrl} target="_blank" rel="noopener noreferrer" className="text-[#0044cc] hover:underline font-semibold">
+                    {airline.name} Online Tracing System
+                  </a>
+                </div>
+                <a
+                  href={`https://wa.me/918976323555?text=Hi%20ParcelGo,%20I%20need%20help%20recovering%20my%20baggage%20from%20${encodeURIComponent(airline.name)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#0d8a4e] hover:bg-[#0a7140] text-white font-semibold px-5 py-2.5 rounded-lg text-xs inline-flex items-center gap-2 transition-colors shadow-xs"
+                >
+                  <i className="fab fa-whatsapp text-sm" />
+                  <span>WhatsApp Baggage Help Desk</span>
+                </a>
+              </div>
+            </div>
+
+            {/* ── STEP-BY-STEP CLAIM PROCESS ── */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-10">
+              <div className="mb-6">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0044cc] mb-2">Recovery Process</p>
+                <div className="w-10 h-[3px] bg-[#ffd60a] rounded-full mb-3" />
+                <h2 className="text-xl sm:text-2xl font-bold font-['Poppins'] text-[#04214d]">
+                  How to Claim Delayed Luggage or Cabin-Left Items on {airline.name}
+                </h2>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-5">
+                <div className="bg-[#eff4fb] rounded-2xl p-5 border border-blue-100/70">
+                  <div className="w-9 h-9 rounded-full bg-[#04214d] text-[#ffd60a] font-bold text-sm flex items-center justify-center mb-4">1</div>
+                  <h3 className="font-bold text-[#04214d] font-['Poppins'] text-sm mb-2">File a Property Irregularity Report (PIR) Immediately</h3>
+                  <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
                     Before exiting the arrivals customs area, visit the {airline.name} Baggage Services counter. You will receive a 10-character reference number (e.g., 5 letters + 5 digits). Keep your baggage claim tag receipt safe.
                   </p>
                 </div>
-              </div>
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center shrink-0">2</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">Cabin-Left Property vs. Checked Luggage</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
+
+                <div className="bg-[#eff4fb] rounded-2xl p-5 border border-blue-100/70">
+                  <div className="w-9 h-9 rounded-full bg-[#04214d] text-[#ffd60a] font-bold text-sm flex items-center justify-center mb-4">2</div>
+                  <h3 className="font-bold text-[#04214d] font-['Poppins'] text-sm mb-2">Cabin-Left Property vs. Checked Luggage</h3>
+                  <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
                     If you left an item inside the aircraft cabin (seat pocket, overhead locker), it is inventoried by the local ground handling team. Contact the baggage service office at your arrival airport with your seat number and boarding pass details.
                   </p>
                 </div>
-              </div>
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center shrink-0">3</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-1">Skip the Wait: Authorize Doorstep Courier Delivery</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
+
+                <div className="bg-[#eff4fb] rounded-2xl p-5 border border-blue-100/70">
+                  <div className="w-9 h-9 rounded-full bg-[#04214d] text-[#ffd60a] font-bold text-sm flex items-center justify-center mb-4">3</div>
+                  <h3 className="font-bold text-[#04214d] font-['Poppins'] text-sm mb-2">Skip the Wait: Authorize Doorstep Courier Delivery</h3>
+                  <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
                     When the airline informs you that your bag or item has been recovered at the airport, you are not required to return to the airport. Authorize ParcelGo Global as your proxy. Our courier collects the item directly from the airport terminal office and delivers it to your hotel or residence worldwide.
                   </p>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* FAQs */}
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-10">
-            <h2 className="text-xl font-bold font-['Poppins'] text-slate-900 mb-6">
-              Frequently Asked Questions: {airline.name} Baggage
-            </h2>
-            <div className="space-y-4">
-              {airline.faqs.map((faq, i) => (
-                <div key={i} className="border-b border-slate-100 pb-4 last:border-none">
-                  <h3 className="font-bold text-slate-900 text-sm mb-2">{faq.q}</h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{faq.a}</p>
+            {/* ── FAQs ── */}
+            {airline.faqs.length > 0 && (
+              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-10">
+                <div className="grid lg:grid-cols-12 gap-8 items-start">
+                  <div className="lg:col-span-4">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0044cc] mb-2">Questions Answered</p>
+                    <div className="w-10 h-[3px] bg-[#ffd60a] rounded-full mb-3" />
+                    <h2 className="text-xl sm:text-2xl font-bold font-['Poppins'] text-[#04214d] leading-snug">
+                      Frequently Asked Questions: {airline.name} Baggage
+                    </h2>
+                  </div>
+                  <div className="lg:col-span-8">
+                    <FaqAccordion items={airline.faqs} />
+                  </div>
                 </div>
-              ))}
+              </div>
+            )}
+
+            {/* ── BOTTOM CTA ── */}
+            <div className="relative rounded-3xl overflow-hidden bg-[#04214d] text-white shadow-xl">
+              <img
+                src="/ParcelGo_Mumbai_Recovery_Banner_8K.png"
+                alt={`Request ${airline.name} baggage recovery`}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover object-right-top"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(90deg, #04214d 0%, #04214d 38%, rgba(4, 33, 77, 0.86) 54%, rgba(4, 33, 77, 0.15) 76%, rgba(4, 33, 77, 0) 100%)',
+                }}
+              />
+              <div className="relative z-10 p-8 sm:p-12 lg:p-14 max-w-xl">
+                <h2 className="text-2xl sm:text-3xl font-bold font-['Poppins'] mb-3">
+                  Need Us to Collect Your {airline.name} Baggage or Lost Item?
+                </h2>
+                <div className="w-10 h-[3px] bg-[#ffd60a] rounded-full mb-4" />
+                <p className="text-slate-200 text-sm sm:text-base mb-7 leading-relaxed">
+                  We handle the airport paperwork, verify bag release from customs custody, and deliver directly to your address with insured express shipping.
+                </p>
+                <a
+                  href={`https://wa.me/918976323555?text=Hi%20ParcelGo,%20I%20need%20baggage%20recovery%20for%20${encodeURIComponent(airline.name)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-[#0d8a4e] hover:bg-[#0a7140] text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors shadow-xs"
+                >
+                  <i className="fab fa-whatsapp text-base" />
+                  <span>Request Airport Baggage Pickup</span>
+                </a>
+              </div>
             </div>
           </div>
-
-          {/* Bottom CTA */}
-          <div className="bg-gradient-to-r from-blue-900 to-indigo-950 text-white rounded-2xl p-8 text-center shadow-lg">
-            <h3 className="text-2xl font-bold font-['Poppins'] mb-3">
-              Need Us to Collect Your {airline.name} Baggage or Lost Item?
-            </h3>
-            <p className="text-blue-200 text-sm max-w-xl mx-auto mb-6">
-              We handle the airport paperwork, verify bag release from customs custody, and deliver directly to your address with insured express shipping.
-            </p>
-            <a
-              href={`https://wa.me/918976323555?text=Hi%20ParcelGo,%20I%20need%20baggage%20recovery%20for%20${encodeURIComponent(airline.name)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-3.5 rounded-xl transition-all shadow-md inline-flex items-center gap-2"
-            >
-              <i className="fab fa-whatsapp text-xl" />
-              <span>Request Airport Baggage Pickup</span>
-            </a>
-          </div>
-        </div>
+        </section>
       </main>
     </>
   )

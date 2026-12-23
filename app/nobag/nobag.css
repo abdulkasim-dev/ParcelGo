@@ -149,6 +149,12 @@
   padding:13px 14px; font-family:var(--font-body); font-size:14.5px; border-radius:1px;
 }
 .nobag-page-body .field select:focus, .nobag-page-body .field input:focus{border-color:var(--gold);}
+.nobag-page-body .field input[type="date"]::-webkit-calendar-picker-indicator,
+.nobag-page-body .field input[type="time"]::-webkit-calendar-picker-indicator{
+  cursor:pointer;
+  opacity:1;
+  filter:brightness(0) saturate(100%) invert(81%) sepia(34%) saturate(667%) hue-rotate(356deg) brightness(96%) contrast(92%);
+}
 .nobag-page-body .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
 .nobag-page-body .radio-group{display:flex; gap:10px; flex-wrap:wrap;}
 .nobag-page-body .radio-chip{flex:1; min-width:120px; text-align:center; border:1px solid var(--hairline); padding:12px 10px; font-size:13.5px; cursor:pointer; position:relative;}

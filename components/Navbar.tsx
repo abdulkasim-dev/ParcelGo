@@ -9,6 +9,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [lostFoundOpen, setLostFoundOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [desktopDropdown, setDesktopDropdown] = useState<'about' | 'lostfound' | null>(null)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -21,6 +22,7 @@ export default function Navbar() {
     setMobileOpen(false)
     setLostFoundOpen(false)
     setAboutOpen(false)
+    setDesktopDropdown(null)
   }, [pathname])
 
   const navLinkClass = (href: string) => {
@@ -30,12 +32,12 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white shadow-sm'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-slate-100' : 'bg-white border-b border-slate-100'}`}>
+      <div className="w-full px-6 sm:px-8 lg:px-10">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-            <img src="/logo.svg" alt="ParcelGo Global" className="h-16 w-auto max-w-[200px]" />
+            <img src="/logo.svg" alt="ParcelGo Global" className="h-14 sm:h-16 w-auto max-w-[200px]" />
           </Link>
 
           {/* Desktop Nav */}
@@ -43,28 +45,58 @@ export default function Navbar() {
             <Link href="/" className={navLinkClass('/')}>Home</Link>
             
             {/* About Dropdown */}
-            <div className="nav-dropdown relative">
-              <Link href="/about" className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors duration-150">
+            <div
+              className="relative"
+              onMouseEnter={() => setDesktopDropdown('about')}
+              onMouseLeave={() => setDesktopDropdown(null)}
+            >
+              <Link
+                href="/about"
+                onClick={() => setDesktopDropdown(null)}
+                className="flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors duration-150"
+              >
                 About
-                <i className="fas fa-chevron-down text-[10px] mt-0.5" />
+                <i className="fas fa-chevron-down text-[10px] mt-0.5 text-slate-400" />
               </Link>
-              <div className="nav-dropdown-menu absolute top-full left-1/2 -translate-x-1/2 pt-3">
+              <div
+                className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 transition-all duration-200 ${
+                  desktopDropdown === 'about'
+                    ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+                    : 'opacity-0 invisible -translate-y-2 pointer-events-none'
+                }`}
+              >
                 <div className="bg-white rounded-xl shadow-2xl border border-slate-100 p-2 w-48 flex flex-col gap-1">
-                  <Link href="/about" className="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">About Us</Link>
-                  <Link href="/about/philosophy" className="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">Core Philosophy</Link>
+                  <Link href="/about" onClick={() => setDesktopDropdown(null)} className="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">About Us</Link>
+                  <Link href="/about/philosophy" onClick={() => setDesktopDropdown(null)} className="px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">Core Philosophy</Link>
                 </div>
               </div>
             </div>
 
-            <Link href="/services" className={navLinkClass('/services')}>Services</Link>
+            <Link href="/services" className={navLinkClass('/services')}>
+              Services
+            </Link>
 
             {/* Lost and Found Dropdown */}
-            <div className="nav-dropdown relative">
-              <button className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors duration-150">
+            <div
+              className="relative"
+              onMouseEnter={() => setDesktopDropdown('lostfound')}
+              onMouseLeave={() => setDesktopDropdown(null)}
+            >
+              <button
+                type="button"
+                onClick={() => setDesktopDropdown(prev => (prev === 'lostfound' ? null : 'lostfound'))}
+                className="flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors duration-150"
+              >
                 Lost & Found
-                <i className="fas fa-chevron-down text-[10px] mt-0.5" />
+                <i className="fas fa-chevron-down text-[10px] mt-0.5 text-slate-400" />
               </button>
-              <div className="nav-dropdown-menu absolute top-full left-1/2 -translate-x-1/2 pt-3">
+              <div
+                className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 transition-all duration-200 ${
+                  desktopDropdown === 'lostfound'
+                    ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+                    : 'opacity-0 invisible -translate-y-2 pointer-events-none'
+                }`}
+              >
                 <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 w-[580px] flex flex-col overflow-hidden max-h-[72vh]">
                   {/* Scrollable airport columns */}
                   <div className="p-4 grid grid-cols-2 gap-4 overflow-y-auto max-h-[420px]">
@@ -75,7 +107,12 @@ export default function Navbar() {
                       </p>
                       <div className="space-y-0.5">
                         {indianAirports.map(a => (
-                          <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                          <Link
+                            key={a.slug}
+                            href={`/airports/${a.slug}`}
+                            onClick={() => setDesktopDropdown(null)}
+                            className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                          >
                             <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">{a.iata}</span>
                             {a.city}
                           </Link>
@@ -89,7 +126,12 @@ export default function Navbar() {
                       </p>
                       <div className="space-y-0.5">
                         {internationalAirports.map(a => (
-                          <Link key={a.slug} href={`/airports/${a.slug}`} className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                          <Link
+                            key={a.slug}
+                            href={`/airports/${a.slug}`}
+                            onClick={() => setDesktopDropdown(null)}
+                            className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                          >
                             <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{a.iata}</span>
                             {a.city}
                           </Link>
@@ -100,11 +142,19 @@ export default function Navbar() {
 
                   {/* Sticky Footer Bar with Directory Links */}
                   <div className="bg-slate-50 border-t border-slate-100 px-4 py-3 flex items-center justify-between shrink-0">
-                    <Link href="/airports" className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors flex items-center gap-1.5">
+                    <Link
+                      href="/airports"
+                      onClick={() => setDesktopDropdown(null)}
+                      className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors flex items-center gap-1.5"
+                    >
                       <span>View All 100 Airports Directory</span>
                       <i className="fas fa-arrow-right text-[10px]" />
                     </Link>
-                    <Link href="/airlines" className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1.5">
+                    <Link
+                      href="/airlines"
+                      onClick={() => setDesktopDropdown(null)}
+                      className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1.5"
+                    >
                       <i className="fas fa-plane text-[10px]" />
                       <span>Airline Baggage Directory</span>
                     </Link>
@@ -113,12 +163,13 @@ export default function Navbar() {
               </div>
             </div>
 
+            <Link href="/nobag" className={navLinkClass('/nobag')}>NoBag</Link>
             <Link href="/partner-with-us" className={navLinkClass('/partner-with-us')}>Partner With Us</Link>
             <Link href="/faq" className={navLinkClass('/faq')}>FAQs</Link>
             <Link href="/blog" className={navLinkClass('/blog')}>Blog</Link>
             <Link href="/contact" className={navLinkClass('/contact')}>Contact Us</Link>
 
-            <a href="https://wa.me/918976323555?text=Hello%2C%20I%20need%20help%20with%20a%20lost%20item%20or%20shipment" target="_blank" rel="noopener noreferrer" className="btn-whatsapp text-sm py-2 px-4">
+            <a href="https://wa.me/918976323555?text=Hello%2C%20I%20need%20help%20with%20a%20lost%20item%20or%20shipment" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#16c25b] hover:bg-[#14ae51] text-white font-semibold text-sm py-2 px-5 rounded-md transition-colors">
               <i className="fab fa-whatsapp text-base" /> WhatsApp
             </a>
           </div>
@@ -150,6 +201,7 @@ export default function Navbar() {
               )}
             </div>
             <MobileLink href="/services" label="Services" pathname={pathname} />
+            <MobileLink href="/nobag" label="NoBag" pathname={pathname} />
             <div>
               <button onClick={() => setLostFoundOpen(!lostFoundOpen)} className="w-full flex items-center justify-between py-2.5 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">
                 Lost & Found

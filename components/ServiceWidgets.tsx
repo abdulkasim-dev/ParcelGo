@@ -172,33 +172,36 @@ export default function ServiceWidgets() {
   const currentTiers = SERVICE_TIERS[routeType]
 
   return (
-    <section className="py-16 bg-slate-50 border-t border-slate-100" id="service-tools">
+    <section className="py-16 bg-[#f8fafc] border-t border-slate-100" id="service-tools">
       <div className="container-lg font-sans">
-        <div className="text-center mb-12">
-          <p className="text-sm font-semibold tracking-wider uppercase text-blue-600 mb-2">Interactive Tools</p>
-          <h2 className="text-3xl font-bold text-slate-900 font-['Poppins'] mb-3">Check Serviceability & Rates</h2>
-          <p className="text-slate-600 max-w-xl mx-auto">Use our quick widgets to verify pickup availability in your area and estimate shipping costs instantly.</p>
+        <div className="mb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0044cc] mb-2">Interactive Tools</p>
+          <div className="w-10 h-[3px] bg-[#ffd60a] rounded-full mb-3" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#04214d] font-['Poppins'] mb-2">Check Serviceability &amp; Rates</h2>
+          <p className="text-slate-500 text-sm sm:text-base max-w-2xl">
+            Use our quick widgets to verify pickup availability in your area and estimate shipping costs instantly.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Pincode Checker Card (5 Cols) */}
-          <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
-                <i className="fas fa-map-marker-alt text-lg" />
+        <div className="space-y-6">
+          {/* Pincode Checker Card (Full-width horizontal card) */}
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-[#0044cc] flex-shrink-0">
+                  <i className="fas fa-map-marker-alt text-lg" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-[#04214d] font-['Poppins']">Pincode Serviceability</h3>
+                  <p className="text-xs text-slate-500">Check availability in India</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 font-['Poppins']">Pincode Serviceability</h3>
-                <p className="text-xs text-slate-500">Check availability in India</p>
-              </div>
-            </div>
 
-            <form onSubmit={handlePincodeCheck} className="space-y-4">
-              <div>
-                <label htmlFor="pincode" className="block text-sm font-semibold text-slate-700 mb-2">
+              <form onSubmit={handlePincodeCheck} className="flex-1 lg:max-w-2xl">
+                <label htmlFor="pincode" className="block text-xs font-semibold text-slate-600 mb-1.5">
                   Enter 6-digit Indian Pincode
                 </label>
-                <div className="flex gap-2">
+                <div className="flex gap-2.5">
                   <input
                     type="text"
                     id="pincode"
@@ -206,18 +209,18 @@ export default function ServiceWidgets() {
                     value={pincodeInput}
                     onChange={(e) => setPincodeInput(e.target.value.replace(/\D/g, ''))}
                     placeholder="e.g. 400001"
-                    className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-800 text-sm font-medium"
+                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-800 text-sm font-medium"
                     required
                   />
                   <button
                     type="submit"
-                    className="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm transition-colors shadow-sm"
+                    className="px-6 py-2.5 rounded-xl bg-[#ffd60a] hover:bg-[#f5cb00] text-[#04214d] font-bold text-sm transition-colors shadow-xs flex-shrink-0"
                   >
                     Check
                   </button>
                 </div>
-              </div>
-            </form>
+              </form>
+            </div>
 
             {/* Results display */}
             {pinResult && (
@@ -226,66 +229,54 @@ export default function ServiceWidgets() {
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 text-emerald-600 font-semibold text-sm">
                       <i className="fas fa-check-circle text-lg" />
-                      <span>Serviceable Area Detected</span>
+                      <span>Serviceable Area Detected — {pinResult.city}, {pinResult.state}</span>
                     </div>
 
-                    <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                      <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Location</div>
-                      <div className="text-slate-800 font-bold text-sm">
-                        {pinResult.city}, {pinResult.state}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="flex items-center justify-between text-xs p-3 rounded-xl border border-slate-100 bg-slate-50">
+                        <span className="font-semibold text-slate-700">Same-Day Express Pickup</span>
+                        {pinResult.sameDay ? (
+                          <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold uppercase tracking-wide text-[10px]">Active</span>
+                        ) : (
+                          <span className="px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-500 font-medium text-[10px]">Not Available</span>
+                        )}
                       </div>
-                    </div>
 
-                    <div className="space-y-2">
-                      <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Available Pickup Services</div>
-                      
-                      <div className="flex flex-col gap-2">
-                        {/* Same Day */}
-                        <div className="flex items-center justify-between text-xs p-2.5 rounded-xl border border-slate-100 bg-white">
-                          <span className="font-semibold text-slate-700">Same-Day Express Pickup</span>
-                          {pinResult.sameDay ? (
-                            <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold uppercase tracking-wide text-[10px]">Active</span>
-                          ) : (
-                            <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-400 font-medium text-[10px]">Not Available</span>
-                          )}
-                        </div>
+                      <div className="flex items-center justify-between text-xs p-3 rounded-xl border border-slate-100 bg-slate-50">
+                        <span className="font-semibold text-slate-700">Next-Day Doorstep Pickup</span>
+                        {pinResult.nextDay ? (
+                          <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold uppercase tracking-wide text-[10px]">Active</span>
+                        ) : (
+                          <span className="px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-500 font-medium text-[10px]">Not Available</span>
+                        )}
+                      </div>
 
-                        {/* Next Day */}
-                        <div className="flex items-center justify-between text-xs p-2.5 rounded-xl border border-slate-100 bg-white">
-                          <span className="font-semibold text-slate-700">Next-Day Doorstep Pickup</span>
-                          {pinResult.nextDay ? (
-                            <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold uppercase tracking-wide text-[10px]">Active</span>
-                          ) : (
-                            <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-400 font-medium text-[10px]">Not Available</span>
-                          )}
-                        </div>
-
-                        {/* International */}
-                        <div className="flex items-center justify-between text-xs p-2.5 rounded-xl border border-slate-100 bg-white">
-                          <span className="font-semibold text-slate-700">Worldwide International Cargo</span>
-                          {pinResult.intl ? (
-                            <span className="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold uppercase tracking-wide text-[10px]">Active</span>
-                          ) : (
-                            <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-400 font-medium text-[10px]">Not Available</span>
-                          )}
-                        </div>
+                      <div className="flex items-center justify-between text-xs p-3 rounded-xl border border-slate-100 bg-slate-50">
+                        <span className="font-semibold text-slate-700">Worldwide International Cargo</span>
+                        {pinResult.intl ? (
+                          <span className="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold uppercase tracking-wide text-[10px]">Active</span>
+                        ) : (
+                          <span className="px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-500 font-medium text-[10px]">Not Available</span>
+                        )}
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2 text-rose-600 font-semibold text-sm">
-                      <i className="fas fa-exclamation-circle text-lg" />
-                      <span>Area Not Directly Serviceable</span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 text-rose-600 font-semibold text-sm">
+                        <i className="fas fa-exclamation-circle text-lg" />
+                        <span>Area Not Directly Serviceable</span>
+                      </div>
+                      <p className="text-xs text-slate-500 leading-relaxed">
+                        We do not have automated courier pickup services for this pincode yet. However, we may be able to arrange custom airport recovery. Please contact our support team.
+                      </p>
                     </div>
-                    <p className="text-xs text-slate-500 leading-relaxed">
-                      We do not have automated courier pickup services for this pincode yet. However, we may be able to arrange custom airport recovery. Please contact our support team.
-                    </p>
                     <a
                       href="https://wa.me/918976323555"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition-colors border border-emerald-200"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition-colors border border-emerald-200 flex-shrink-0"
                     >
                       <i className="fab fa-whatsapp text-sm" /> Chat on WhatsApp
                     </a>
@@ -295,192 +286,205 @@ export default function ServiceWidgets() {
             )}
           </div>
 
-          {/* Calculator Card (7 Cols) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-violet-600">
+          {/* Calculator Card (Full width with dark navy price estimate panel on right) */}
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
+            <div className="flex items-center gap-3.5 mb-6">
+              <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-[#0044cc]">
                 <i className="fas fa-calculator text-lg" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900 font-['Poppins']">Shipping Cost Estimator</h3>
+                <h3 className="text-lg font-bold text-[#04214d] font-['Poppins']">Shipping Cost Estimator</h3>
                 <p className="text-xs text-slate-500">Live rate estimate based on volumetric weight</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              {/* Pickup Airport */}
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Pickup Airport</label>
-                <select
-                  value={originAirport}
-                  onChange={(e) => setOriginAirport(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 text-sm bg-white font-medium"
-                >
-                  <optgroup label="India (Domestic Origin)">
-                    {airports.filter(a => a.country === 'India').map(a => (
-                      <option key={a.iata} value={a.iata}>
-                        🇮🇳 {a.city} ({a.iata})
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="International Origin">
-                    {airports.filter(a => a.country !== 'India').map(a => (
-                      <option key={a.iata} value={a.iata}>
-                        🌍 {a.city} ({a.iata})
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-              </div>
-
-              {/* Dest Country */}
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Destination Country</label>
-                <select
-                  value={destCountry}
-                  onChange={(e) => setDestCountry(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 text-sm bg-white font-medium"
-                >
-                  {POPULAR_COUNTRIES.map(c => (
-                    <option key={c.code} value={c.code}>
-                      {c.flag} {c.name}
-                    </option>
-                  ))}
-                  <option value="OTHER">🌍 Other Destination</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Shipping Service Tier Selection */}
-            <div className="mb-6">
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Shipping Service Tier</label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {currentTiers.map((tier) => {
-                  const isActive = selectedTier === tier.key || (selectedTier !== 'economy' && !currentTiers.some(t => t.key === selectedTier) && tier.key === 'economy');
-                  return (
-                    <button
-                      key={tier.key}
-                      type="button"
-                      onClick={() => setSelectedTier(tier.key)}
-                      className={`flex flex-col p-3 rounded-2xl border text-left transition-all duration-200 ${
-                        isActive
-                          ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-500'
-                          : 'border-slate-200 hover:border-slate-300 bg-white'
-                      }`}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left Controls (8 Cols) */}
+              <div className="lg:col-span-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                  {/* Pickup Airport */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Pickup Airport</label>
+                    <select
+                      value={originAirport}
+                      onChange={(e) => setOriginAirport(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 text-sm bg-white font-medium"
                     >
-                      <span className="font-bold text-slate-800 text-xs font-['Poppins']">{tier.name}</span>
-                      <span className="text-[10px] text-slate-500 mt-1 leading-tight">{tier.desc}</span>
-                      <span className="text-[10px] text-blue-600 font-semibold mt-2">
-                        Base: ₹{tier.base.toLocaleString('en-IN')} (+₹{tier.addlRate}/kg)
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-
-              {/* Actual Weight */}
-              <div className="col-span-2 sm:col-span-1">
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Weight (kg)</label>
-                <input
-                  type="number"
-                  min="0.1"
-                  step="0.1"
-                  value={weight}
-                  onChange={(e) => setWeight(Math.max(0.1, parseFloat(e.target.value) || 0))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
-                />
-              </div>
-
-              {/* L */}
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Length (cm)</label>
-                <input
-                  type="number"
-                  min="1"
-                  value={length}
-                  onChange={(e) => setLength(Math.max(1, parseInt(e.target.value) || 0))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
-                />
-              </div>
-
-              {/* W */}
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Width (cm)</label>
-                <input
-                  type="number"
-                  min="1"
-                  value={width}
-                  onChange={(e) => setWidth(Math.max(1, parseInt(e.target.value) || 0))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
-                />
-              </div>
-
-              {/* H */}
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Height (cm)</label>
-                <input
-                  type="number"
-                  min="1"
-                  value={height}
-                  onChange={(e) => setHeight(Math.max(1, parseInt(e.target.value) || 0))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
-                />
-              </div>
-            </div>
-
-            {/* Calculations & Pricing Box */}
-            <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs text-slate-500">
-                  <span>Volumetric Weight:</span>
-                  <span className="font-semibold text-slate-700">{volWeight} kg</span>
-                </div>
-                <div className="flex justify-between text-xs text-slate-500">
-                  <span>Actual Weight:</span>
-                  <span className="font-semibold text-slate-700">{weight} kg</span>
-                </div>
-                <div className="flex justify-between text-sm pt-2 border-t border-slate-200/60 font-bold text-slate-800">
-                  <span>Chargeable Weight:</span>
-                  <span className="text-blue-700">{chargeableWeight} kg</span>
-                </div>
-                <p className="text-[10px] text-slate-400 italic">
-                  * Higher of actual vs volumetric weight (L×W×H÷5000) is charged.
-                </p>
-              </div>
-
-              {pricing ? (
-                <div className="space-y-2 pt-4 md:pt-0 md:pl-6 md:border-l border-slate-200">
-                  <div className="flex justify-between text-xs text-slate-500">
-                    <span>Base Freight:</span>
-                    <span className="font-medium text-slate-800">{formatCurrency(pricing.base)}</span>
+                      <optgroup label="India (Domestic Origin)">
+                        {airports.filter(a => a.country === 'India').map(a => (
+                          <option key={a.slug} value={a.iata}>
+                            IN · {a.city} ({a.iata})
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="International Origin">
+                        {airports.filter(a => a.country !== 'India').map(a => (
+                          <option key={a.slug} value={a.iata}>
+                            INTL · {a.city} ({a.iata})
+                          </option>
+                        ))}
+                      </optgroup>
+                    </select>
                   </div>
-                  {pricing.addl > 0 && (
-                    <div className="flex justify-between text-xs text-slate-500">
-                      <span>Addl. Weight Charges:</span>
-                      <span className="font-medium text-slate-800">{formatCurrency(pricing.addl)}</span>
+
+                  {/* Dest Country */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Destination Country</label>
+                    <select
+                      value={destCountry}
+                      onChange={(e) => setDestCountry(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 text-sm bg-white font-medium"
+                    >
+                      {POPULAR_COUNTRIES.map(c => (
+                        <option key={c.code} value={c.code}>
+                          {c.code} · {c.name}
+                        </option>
+                      ))}
+                      <option value="OTHER">Other Destination</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Shipping Service Tier Selection */}
+                <div className="mb-5">
+                  <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Shipping Service Tier</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {currentTiers.map((tier) => {
+                      const isActive = selectedTier === tier.key || (selectedTier !== 'economy' && !currentTiers.some(t => t.key === selectedTier) && tier.key === 'economy');
+                      return (
+                        <button
+                          key={tier.key}
+                          type="button"
+                          onClick={() => setSelectedTier(tier.key)}
+                          className={`flex flex-col p-3.5 rounded-2xl border text-left transition-all duration-200 ${
+                            isActive
+                              ? 'border-[#0044cc] bg-blue-50/40 ring-1 ring-[#0044cc]'
+                              : 'border-slate-200 hover:border-slate-300 bg-white'
+                          }`}
+                        >
+                          <div className="flex items-start gap-2">
+                            <span
+                              className={`mt-0.5 w-3.5 h-3.5 rounded-full border flex items-center justify-center flex-shrink-0 ${
+                                isActive ? 'border-[#0044cc]' : 'border-slate-300'
+                              }`}
+                            >
+                              {isActive && <span className="w-2 h-2 rounded-full bg-[#0044cc]" />}
+                            </span>
+                            <span className="font-bold text-[#04214d] text-xs font-['Poppins'] leading-snug">{tier.name}</span>
+                          </div>
+                          <span className="text-[11px] text-slate-500 mt-1.5 leading-tight pl-5">{tier.desc}</span>
+                          <span className="text-[11px] text-[#0044cc] font-semibold mt-2 pl-5">
+                            Base: ₹{tier.base.toLocaleString('en-IN')} (+₹{tier.addlRate}/kg)
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Weight & Dimensions */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Weight (kg)</label>
+                    <input
+                      type="number"
+                      min="0.1"
+                      step="0.1"
+                      value={weight}
+                      onChange={(e) => setWeight(Math.max(0.1, parseFloat(e.target.value) || 0))}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Length (cm)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={length}
+                      onChange={(e) => setLength(Math.max(1, parseInt(e.target.value) || 0))}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Width (cm)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={width}
+                      onChange={(e) => setWidth(Math.max(1, parseInt(e.target.value) || 0))}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Height (cm)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={height}
+                      onChange={(e) => setHeight(Math.max(1, parseInt(e.target.value) || 0))}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 text-sm font-medium"
+                    />
+                  </div>
+                </div>
+
+                {/* Weight Summary Bar */}
+                <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center">
+                  <div>
+                    <div className="text-[11px] text-slate-500">Volumetric Weight:</div>
+                    <div className="text-xs font-bold text-slate-800 mt-0.5">{volWeight} kg</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] text-slate-500">Actual Weight:</div>
+                    <div className="text-xs font-bold text-slate-800 mt-0.5">{weight} kg</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] text-slate-500">Chargeable Weight:</div>
+                    <div className="text-xs font-bold text-[#0044cc] mt-0.5">{chargeableWeight} kg</div>
+                  </div>
+                  <p className="text-[10px] text-slate-400 italic leading-snug">
+                    * Higher of actual vs volumetric weight (L×W×H÷5000) is charged.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Price Estimate Card (4 Cols) */}
+              <div className="lg:col-span-4 bg-[#04214d] text-white rounded-2xl p-6 shadow-md">
+                <div className="flex items-center gap-2 mb-5">
+                  <i className="fas fa-tag text-[#ffd60a] text-sm" />
+                  <h4 className="font-['Poppins'] font-bold text-base">Price estimate</h4>
+                </div>
+
+                {pricing ? (
+                  <div className="space-y-3">
+                    <div className="flex justify-between text-xs text-slate-300 pb-2.5 border-b border-white/10">
+                      <span>Base Freight</span>
+                      <span className="font-semibold text-white">{formatCurrency(pricing.base)}</span>
                     </div>
-                  )}
-                  <div className="flex justify-between text-xs text-slate-500">
-                    <span>GST @ 18%:</span>
-                    <span className="font-medium text-slate-800">{formatCurrency(pricing.gst)}</span>
+                    {pricing.addl > 0 && (
+                      <div className="flex justify-between text-xs text-slate-300 pb-2.5 border-b border-white/10">
+                        <span>Addl. Weight Charges</span>
+                        <span className="font-semibold text-white">{formatCurrency(pricing.addl)}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between text-xs text-slate-300 pb-2.5 border-b border-white/10">
+                      <span>GST @ 18%</span>
+                      <span className="font-semibold text-white">{formatCurrency(pricing.gst)}</span>
+                    </div>
+                    <div className="flex justify-between text-xs text-slate-300 pb-2.5 border-b border-white/10">
+                      <span>Platform Fee @ 4%</span>
+                      <span className="font-semibold text-white">{formatCurrency(pricing.platform)}</span>
+                    </div>
+                    <div className="flex items-baseline justify-between pt-2">
+                      <span className="text-sm font-bold text-white">Estimated Total</span>
+                      <span className="text-2xl font-bold text-[#ffd60a] font-['Poppins']">{formatCurrency(pricing.total)}</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between text-xs text-slate-500 font-medium">
-                    <span>Platform Fee @ 4%:</span>
-                    <span className="font-medium text-slate-800">{formatCurrency(pricing.platform)}</span>
+                ) : (
+                  <div className="text-center text-xs text-slate-300 py-8">
+                    Enter valid dimensions to compute estimate.
                   </div>
-                  <div className="flex justify-between text-base pt-2 border-t border-slate-200/80 font-bold text-slate-900">
-                    <span>Estimated Total:</span>
-                    <span className="text-xl text-blue-800">{formatCurrency(pricing.total)}</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center text-xs text-slate-400">
-                  Enter valid dimensions to compute estimate.
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>

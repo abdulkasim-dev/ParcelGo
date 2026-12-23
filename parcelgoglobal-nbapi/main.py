@@ -40,7 +40,14 @@ orders_table = sqlalchemy.Table(
     sqlalchemy.Column("created_at", sqlalchemy.DateTime, default=datetime.utcnow),
 )
 
-app = FastAPI(title="ParcelGo Global NB API")
+app = FastAPI(
+    title="ParcelGo Global NB API",
+    description="API for ParcelGo Carry No Baggage orders, Razorpay checkout/verification, webhooks, and post-payment email notifications.",
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
+)
 
 @app.on_event("startup")
 async def startup():
@@ -55,11 +62,17 @@ async def startup():
                 pass
     except Exception as e:
         print(f"Failed to create tables: {e}")
-    await database.connect()
+    try:
+        await database.connect()
+    except Exception as e:
+        print(f"Warning: Could not connect to database on startup: {e}")
 
 @app.on_event("shutdown")
 async def shutdown():
-    await database.disconnect()
+    try:
+        await database.disconnect()
+    except Exception:
+        pass
 
 # Fix the CORS error by allowing the frontend domains
 default_origins = [
@@ -89,9 +102,9 @@ RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
 SMTP_HOST = os.getenv("SMTP_HOST", "")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USER = os.getenv("SMTP_USER", "")
-SMTP_PASS = os.getenv("SMTP_PASS", "")
-EMAIL_FROM = os.getenv("EMAIL_FROM", SMTP_USER or "ParcelGo Global <corporate@parcelgoglobal.com>")
-OPS_NOTIFY_EMAIL = os.getenv("OPS_NOTIFY_EMAIL", "corporate@parcelgoglobal.com")
+SMTP_PASS = os.getenv("SMTP_PASSWORD") or os.getenv("SMTP_PASS", "")
+EMAIL_FROM = os.getenv("EMAIL_FROM", SMTP_USER or "ParcelGo Global <parcelgoglobal@gmail.com>")
+OPS_NOTIFY_EMAIL = os.getenv("OPS_NOTIFY_EMAIL", SMTP_USER or "parcelgoglobal@gmail.com")
 
 
 def is_email_configured() -> bool:
@@ -198,84 +211,116 @@ async def send_email(to_email: str, subject: str, html_body: str, text_body: str
     return False
 
 
-def _format_order_emails(order: dict) -> tuple[str, str, str, str]:
+def _format_order_emails(order: dict, status_override: str | None = None, failure_reason: str | None = None) -> tuple[str, str, str, str]:
     order_id = order.get("id")
-    pay_id = order.get("razorpay_payment_id") or "Verified"
+    raw_status = (status_override or order.get("payment_status") or "pending").lower()
+    is_paid = raw_status in ("success", "paid", "completed")
+    status_label = "COMPLETED (PAID)" if is_paid else ("CANCELLED" if raw_status == "cancelled" else ("FAILED" if raw_status == "failed" else raw_status.upper()))
+    status_color = "#10B981" if is_paid else "#EF4444"
+
+    pay_id = order.get("razorpay_payment_id") or ("N/A" if not is_paid else "Verified")
     flight = order.get("flight_details") or {}
     ship = order.get("shipment_details") or {}
     delivery = order.get("delivery_address") or {}
     pricing = order.get("pricing") or {}
 
     mode_label = "Air Express" if ship.get("mode") == "air_express" else "Surface"
-    esc = lambda v: html.escape(str(v or "—"))
+    esc = lambda v: html.escape(str(v if v not in (None, "") else "—"))
+
+    reason_row = ""
+    if failure_reason:
+        reason_row = f'<tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Failure Reason</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#b91c1c;">{esc(failure_reason)}</td></tr>'
 
     rows_html = f"""
+      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Payment Status</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;"><span style="display:inline-block;padding:2px 10px;border-radius:12px;background:{status_color};color:#ffffff;font-weight:700;font-size:12px;">{esc(status_label)}</span></td></tr>
+      {reason_row}
       <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Order Reference</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;font-weight:600;">#{esc(order_id)}</td></tr>
       <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Payment ID</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(pay_id)}</td></tr>
+      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Customer Name</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(order.get('customer_name'))}</td></tr>
+      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Customer Email</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(order.get('customer_email'))}</td></tr>
+      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Customer Phone</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(order.get('customer_phone'))}</td></tr>
       <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Arrival Airport</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(flight.get('arrival_airport'))}</td></tr>
       <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Airline &amp; Flight</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(flight.get('airline'))} · {esc(flight.get('flight_number'))}</td></tr>
       <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Arrival Date &amp; Time</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(flight.get('arrival_date'))} at {esc(flight.get('expected_arrival_time'))}</td></tr>
       <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Shipment</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(mode_label)} · {esc(ship.get('weight_kg'))} kg · {esc(ship.get('pieces_count'))} piece(s)</td></tr>
       <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Recipient</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(delivery.get('recipient_name'))} ({esc(delivery.get('recipient_phone'))})</td></tr>
-      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Delivery Address</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(delivery.get('address'))}, {esc(delivery.get('pin_code'))}</td></tr>
-      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Customer Contact</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(order.get('customer_email'))} · {esc(order.get('customer_phone'))}</td></tr>
-      <tr><td style="padding:6px 12px;color:#0f172a;font-weight:700;">Total Paid</td><td style="padding:6px 12px;color:#0f172a;font-weight:700;">INR {esc(pricing.get('total_amount'))} (incl. GST &amp; platform fee)</td></tr>
+      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Delivery Address</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">{esc(delivery.get('address'))}, {esc(delivery.get('pin_code'))}, {esc(delivery.get('country') or 'India')}</td></tr>
+      <tr><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;">Pricing Breakdown</td><td style="padding:6px 12px;border-bottom:1px solid #e5e7eb;">Base: INR {esc(pricing.get('base_fare'))} · GST: INR {esc(pricing.get('gst_amount'))} · Platform: INR {esc(pricing.get('platform_fee'))}</td></tr>
+      <tr><td style="padding:6px 12px;color:#0f172a;font-weight:700;">Total Amount</td><td style="padding:6px 12px;color:#0f172a;font-weight:700;">INR {esc(pricing.get('total_amount'))}</td></tr>
     """
+
+    headline = f"Booking Confirmed · Order #{esc(order_id)}" if is_paid else f"Payment {esc(status_label)} · Order #{esc(order_id)}"
+    intro = (
+        "Thank you for booking with ParcelGo Global. Your payment has been verified and our airport operations team has received your arrival handoff details."
+        if is_paid
+        else "We received your booking details, but the payment did not complete. Our team has been notified and can assist you with completing your booking."
+    )
+    extra_box = (
+        f"""<div style="background:#f8fafc;border-left:4px solid #E5B95C;padding:12px 16px;margin:16px 0;font-size:13px;">
+          <strong>Arrival Handoff Instructions:</strong><br/>
+          Our uniformed ParcelGo representative will meet you at the <strong>arrival hall entrance</strong> of {esc(flight.get('arrival_airport'))}. If your flight is delayed or you need immediate assistance, call or WhatsApp <strong>+91 89763-23555</strong> or reply to this email.
+        </div>"""
+        if is_paid
+        else f"""<div style="background:#fef2f2;border-left:4px solid #EF4444;padding:12px 16px;margin:16px 0;font-size:13px;">
+          <strong>Need help completing payment?</strong><br/>
+          Call or WhatsApp <strong>+91 89763-23555</strong> or reply to this email and our desk will share a direct payment link.
+        </div>"""
+    )
 
     customer_html = f"""
     <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#0f172a;line-height:1.5;">
       <div style="background:#0B1A2E;padding:24px;color:#F8FAFC;">
         <h2 style="margin:0;color:#E5B95C;">ParcelGo — Carry no Baggage.</h2>
-        <p style="margin:6px 0 0;font-size:14px;color:#CBD5E1;">Booking Confirmed · Order #{esc(order_id)}</p>
+        <p style="margin:6px 0 0;font-size:14px;color:#CBD5E1;">{headline}</p>
       </div>
       <div style="padding:24px;border:1px solid #e5e7eb;border-top:none;">
         <p>Hi {esc(order.get('customer_name'))},</p>
-        <p>Thank you for booking with ParcelGo Global. Your payment has been verified and our airport operations team has received your arrival handoff details.</p>
+        <p>{intro}</p>
         <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">{rows_html}</table>
-        <div style="background:#f8fafc;border-left:4px solid #E5B95C;padding:12px 16px;margin:16px 0;font-size:13px;">
-          <strong>Arrival Handoff Instructions:</strong><br/>
-          Our uniformed ParcelGo representative will meet you at the <strong>arrival hall entrance</strong> of {esc(flight.get('arrival_airport'))}. If your flight is delayed or you need immediate assistance, call or WhatsApp <strong>+91 89763-23555</strong> or reply to this email.
-        </div>
-        <p style="font-size:13px;color:#64748b;">ParcelGo Global · corporate@parcelgoglobal.com · +91 89763-23555</p>
+        {extra_box}
+        <p style="font-size:13px;color:#64748b;">ParcelGo Global · parcelgoglobal@gmail.com · +91 89763-23555</p>
       </div>
     </div>
     """
 
     customer_text = (
         f"ParcelGo — Carry no Baggage.\n"
-        f"Booking Confirmed (Order #{order_id})\n\n"
-        f"Hi {order.get('customer_name')},\n"
-        f"Your payment ({pay_id}) of INR {pricing.get('total_amount')} is confirmed.\n\n"
+        f"Payment Status: {status_label} (Order #{order_id})\n"
+        f"{f'Reason: {failure_reason}' + chr(10) if failure_reason else ''}"
+        f"Payment ID: {pay_id}\n\n"
+        f"Customer: {order.get('customer_name')} | {order.get('customer_email')} | {order.get('customer_phone')}\n"
         f"Arrival Airport: {flight.get('arrival_airport')}\n"
         f"Flight: {flight.get('airline')} {flight.get('flight_number')}\n"
         f"Arrival: {flight.get('arrival_date')} at {flight.get('expected_arrival_time')}\n"
         f"Shipment: {mode_label}, {ship.get('weight_kg')} kg, {ship.get('pieces_count')} piece(s)\n"
-        f"Delivery: {delivery.get('recipient_name')} ({delivery.get('recipient_phone')}) - {delivery.get('address')}, {delivery.get('pin_code')}\n\n"
-        f"Need help? Call/WhatsApp +91 89763-23555 or reply to corporate@parcelgoglobal.com."
+        f"Delivery: {delivery.get('recipient_name')} ({delivery.get('recipient_phone')}) - {delivery.get('address')}, {delivery.get('pin_code')}\n"
+        f"Total Amount: INR {pricing.get('total_amount')}\n\n"
+        f"Need help? Call/WhatsApp +91 89763-23555 or reply to parcelgoglobal@gmail.com."
     )
 
     ops_html = f"""
     <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#0f172a;">
-      <h2 style="color:#0B1A2E;">New Paid NoBag Booking — Order #{esc(order_id)}</h2>
-      <p>Payment verified. Reach out to the customer to confirm arrival coordination.</p>
+      <h2 style="color:#0B1A2E;">NoBag Order #{esc(order_id)} — Payment {esc(status_label)}</h2>
+      <p>{"Payment verified. Reach out to the customer to confirm arrival coordination." if is_paid else "Payment failed or was cancelled. Follow up with the customer using the details below."}</p>
       <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">{rows_html}</table>
     </div>
     """
 
     ops_text = (
-        f"New Paid NoBag Booking — Order #{order_id}\n"
+        f"NoBag Order #{order_id} — Payment {status_label}\n"
+        f"{f'Reason: {failure_reason}' + chr(10) if failure_reason else ''}"
         f"Customer: {order.get('customer_name')} | {order.get('customer_email')} | {order.get('customer_phone')}\n"
         f"Airport: {flight.get('arrival_airport')} | Flight: {flight.get('airline')} {flight.get('flight_number')}\n"
         f"Arrival: {flight.get('arrival_date')} {flight.get('expected_arrival_time')}\n"
         f"Shipment: {mode_label}, {ship.get('weight_kg')} kg, {ship.get('pieces_count')} pc(s)\n"
         f"Delivery: {delivery.get('recipient_name')} ({delivery.get('recipient_phone')}) — {delivery.get('address')}, {delivery.get('pin_code')}\n"
-        f"Total Paid: INR {pricing.get('total_amount')} | Payment ID: {pay_id}"
+        f"Total Amount: INR {pricing.get('total_amount')} | Payment ID: {pay_id}"
     )
 
     return customer_html, customer_text, ops_html, ops_text
 
 
-async def dispatch_order_emails(order_id: int) -> bool:
+async def dispatch_order_emails(order_id: int, status_override: str | None = None, failure_reason: str | None = None, force: bool = False) -> bool:
     if not is_email_configured():
         print(f"Email not configured; skipping email dispatch for order {order_id}.")
         return False
@@ -286,29 +331,33 @@ async def dispatch_order_emails(order_id: int) -> bool:
         return False
 
     order = _serialize_order(row)
-    if order.get("confirmation_email_sent"):
+    if order.get("confirmation_email_sent") and not force:
         return True
 
-    customer_html, customer_text, ops_html, ops_text = _format_order_emails(order)
+    raw_status = (status_override or order.get("payment_status") or "pending").lower()
+    is_paid = raw_status in ("success", "paid", "completed")
+    status_tag = "Confirmed" if is_paid else f"Payment {raw_status.upper()}"
+
+    customer_html, customer_text, ops_html, ops_text = _format_order_emails(order, status_override=raw_status, failure_reason=failure_reason)
     customer_email = order.get("customer_email")
     flight = order.get("flight_details") or {}
 
     cust_ok = await send_email(
         to_email=customer_email,
-        subject=f"ParcelGo Booking Confirmed (#{order_id}) — {flight.get('arrival_airport', 'Airport Handoff')}",
+        subject=f"ParcelGo {status_tag} (#{order_id}) — {flight.get('arrival_airport', 'Airport Handoff')}",
         html_body=customer_html,
         text_body=customer_text,
         reply_to=OPS_NOTIFY_EMAIL,
     )
     ops_ok = await send_email(
         to_email=OPS_NOTIFY_EMAIL,
-        subject=f"[Paid NoBag Order #{order_id}] {flight.get('arrival_airport', '')} · {flight.get('arrival_date', '')}",
+        subject=f"[NoBag #{order_id} · {status_tag}] {flight.get('arrival_airport', '')} · {flight.get('arrival_date', '')}",
         html_body=ops_html,
         text_body=ops_text,
         reply_to=customer_email,
     )
 
-    if cust_ok or ops_ok:
+    if (cust_ok or ops_ok) and is_paid:
         try:
             await database.execute(
                 orders_table.update()
@@ -317,9 +366,7 @@ async def dispatch_order_emails(order_id: int) -> bool:
             )
         except Exception as e:
             print(f"Failed to mark confirmation_email_sent for order {order_id}: {e}")
-        return True
-
-    return False
+    return bool(cust_ok or ops_ok)
 
 # --- Pydantic Models based on the exact JSON payload agreed upon ---
 class Customer(BaseModel):
@@ -369,9 +416,15 @@ class VerifyPaymentRequest(BaseModel):
     razorpay_payment_id: str
     razorpay_signature: str
 
+class PaymentFailedRequest(BaseModel):
+    order_id: str
+    status: str = "failed"
+    reason: str | None = None
+    razorpay_payment_id: str | None = None
+
 # --- API Endpoints ---
 
-@app.post("/api/v1/nobag/create-order")
+@app.post("/api/v1/nobag/create-order", tags=["Orders"], summary="Create NoBag order & Razorpay order")
 async def create_order(request: CreateOrderRequest):
     # Insert order into database with "pending" status
     query = orders_table.insert().values(
@@ -414,7 +467,7 @@ async def create_order(request: CreateOrderRequest):
         "razorpay_order_id": rzp_order["id"]
     }
 
-@app.post("/api/v1/nobag/verify-payment")
+@app.post("/api/v1/nobag/verify-payment", tags=["Payments"], summary="Verify Razorpay payment & dispatch emails")
 async def verify_payment(req: VerifyPaymentRequest, background_tasks: BackgroundTasks):
     # Verify the signature generated by Razorpay
     try:
@@ -456,7 +509,7 @@ async def verify_payment(req: VerifyPaymentRequest, background_tasks: Background
         "order": order_data,
     }
 
-@app.post("/api/v1/nobag/webhook")
+@app.post("/api/v1/nobag/webhook", tags=["Payments"], summary="Razorpay webhook handler (payment.captured / order.paid)")
 async def razorpay_webhook(request: Request, background_tasks: BackgroundTasks):
     if not RAZORPAY_WEBHOOK_SECRET:
         raise HTTPException(status_code=503, detail="Webhook secret not configured")
@@ -493,7 +546,36 @@ async def razorpay_webhook(request: Request, background_tasks: BackgroundTasks):
 
     return {"status": "ok"}
 
-@app.post("/api/v1/nobag/orders/details")
+@app.post("/api/v1/nobag/payment-failed", tags=["Payments"], summary="Record failed/cancelled payment & notify customer + ops")
+async def payment_failed(req: PaymentFailedRequest, background_tasks: BackgroundTasks):
+    normalized_status = "cancelled" if req.status.lower() == "cancelled" else "failed"
+    try:
+        values: dict = {"payment_status": normalized_status}
+        if req.razorpay_payment_id:
+            values["razorpay_payment_id"] = req.razorpay_payment_id
+        await database.execute(
+            orders_table.update().where(orders_table.c.id == int(req.order_id)).values(**values)
+        )
+    except Exception as e:
+        print(f"DB update error on payment-failed for order {req.order_id}: {e}")
+
+    email_queued = is_email_configured()
+    if email_queued:
+        background_tasks.add_task(
+            dispatch_order_emails,
+            int(req.order_id),
+            status_override=normalized_status,
+            failure_reason=req.reason,
+            force=True,
+        )
+
+    return {
+        "status": normalized_status,
+        "order_id": req.order_id,
+        "email_queued": email_queued,
+    }
+
+@app.post("/api/v1/nobag/orders/details", tags=["Orders"], summary="Fetch NoBag order details by ID")
 async def order_details(req: OrderDetailsRequest):
     # Fetch details from database
     try:

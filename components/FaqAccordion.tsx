@@ -17,16 +17,14 @@ export default function FaqAccordion({ items, className = '' }: FaqAccordionProp
       {items.map((item, i) => (
         <details
           key={i}
-          className="group border border-slate-200 rounded-xl overflow-hidden bg-white"
+          className="group border border-slate-200/80 rounded-xl overflow-hidden bg-[#f8fafd]"
         >
-          <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none select-none hover:bg-slate-50 transition-colors duration-200">
-            <span className="font-semibold text-slate-800 font-['Poppins'] text-sm sm:text-base pr-4">
+          <summary className="flex items-center justify-between gap-4 px-4 py-3 cursor-pointer list-none select-none hover:bg-blue-50/40 transition-colors duration-200">
+            <span className="font-semibold text-[#04214d] font-['Poppins'] text-xs sm:text-sm pr-4">
               {item.q}
             </span>
-            {/* Plus / minus icon via CSS — no JS */}
-            <span className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 font-bold text-lg transition-transform duration-200 group-open:bg-blue-700 group-open:text-white group-open:border-blue-700">
-              <span className="group-open:hidden">+</span>
-              <span className="hidden group-open:block">−</span>
+            <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#e8f0fe] border border-blue-200/70 flex items-center justify-center text-[#0055d4] transition-colors duration-200 group-open:bg-[#0055d4] group-open:text-white group-open:border-[#0055d4]">
+              <i className="fas fa-chevron-down text-[11px] transition-transform duration-200 group-open:rotate-180" />
             </span>
           </summary>
           <div className="px-5 pb-5 pt-2 border-t border-slate-100">
