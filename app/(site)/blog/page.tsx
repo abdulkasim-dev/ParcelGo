@@ -47,57 +47,159 @@ const ALL_POSTS = [
   { slug: '/blog/door-to-door-international-shipping', tag: '🚚 Shipping & Logistics', title: 'Door-to-Door International Shipping: Guide', excerpt: 'Learn what door-to-door international shipping is, how customs clearances are managed, and how ParcelGo handles the entire shipping process.', date: 'August 4, 2026', author: 'ParcelGo Team', readTime: '5 min', airports: ['All airports'] },
 ]
 
+const POST_IMAGES = [
+  '/blog-thumbs/changi.jpeg',
+  '/blog-thumbs/dubai.jpeg',
+  '/blog-thumbs/heathrow.jpeg',
+]
+
+function getPostThumb(_slug: string, idx: number): string {
+  return POST_IMAGES[idx % POST_IMAGES.length]
+}
+
 export default function BlogIndexPage() {
   return (
     <>
-      <div className="hero-gradient pt-20">
-        <div className="container-lg py-16 text-white max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">✈️ Expert Guides & Resources</div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-['Poppins'] mb-5 leading-tight">Airport Lost & Found — Expert Guides</h1>
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto">Comprehensive guides for recovering lost items from airports across India and internationally — with exact contacts, timelines, and step-by-step processes.</p>
+      {/* ── HERO ── */}
+      <section className="relative pt-16 min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex items-center overflow-hidden bg-[#eef5fd]">
+        <img
+          src="/Aviation World Map Waves.png"
+          alt="Global aviation network map"
+          fetchPriority="high"
+          className="absolute top-16 inset-x-0 bottom-0 w-full h-[calc(100%-4rem)] object-cover object-center"
+        />
+
+        <div className="container-lg relative z-10 py-12 sm:py-16 text-center">
+          <div className="inline-flex items-center gap-2 bg-white/95 border border-blue-100 rounded-full px-4 py-1.5 text-xs font-semibold text-[#04214d] mb-6 shadow-xs">
+            <i className="fas fa-book-open text-[#0044cc]" />
+            <span>Expert Guides &amp; Resources</span>
+            <i className="fas fa-arrow-right text-[10px] text-[#0044cc]" />
+          </div>
+          <h1 className="font-['Poppins'] text-3xl sm:text-4xl lg:text-[48px] font-bold text-[#04214d] leading-[1.12] tracking-tight max-w-3xl mx-auto">
+            Airport Lost &amp; Found —
+            <br />
+            Expert Guides
+          </h1>
+          <div className="w-28 h-[3px] bg-[#ffd60a] rounded-full mx-auto my-5" />
+          <p className="text-slate-700 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            Comprehensive guides for recovering lost items from airports across India and internationally — with exact contacts, timelines, and step-by-step processes.
+          </p>
         </div>
-      </div>
-      <main id="main-content">
-        <section className="section-gray py-8">
-          <div className="container-lg max-w-5xl mx-auto">
-            <div className="flex flex-wrap justify-center gap-8 text-center">
-              {[{ value: '6', label: 'Expert Guides' }, { value: '17', label: 'Airports Covered' }, { value: '50+', label: 'Countries Served' }, { value: '24/7', label: 'WhatsApp Support' }].map(s => (
-                <div key={s.label}>
-                  <p className="text-2xl font-bold font-['Poppins'] text-blue-700">{s.value}</p>
-                  <p className="text-slate-500 text-sm">{s.label}</p>
+      </section>
+
+      <main id="main-content" className="bg-[#f8fafc]">
+        {/* ── STATS STRIP ── */}
+        <section className="bg-white border-y border-slate-100 py-7">
+          <div className="container-lg">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-slate-200">
+              {[
+                { icon: 'fas fa-book-open', value: '6', label: 'Expert Guides' },
+                { icon: 'fas fa-plane', value: '17', label: 'Airports Covered' },
+                { icon: 'fas fa-globe', value: '50+', label: 'Countries Served' },
+                { icon: 'fab fa-whatsapp', value: '24/7', label: 'WhatsApp Support' },
+              ].map(s => (
+                <div key={s.label} className="flex items-center justify-center gap-3.5 lg:px-6">
+                  <div className="w-10 h-10 rounded-full bg-[#eef4fc] text-[#0044cc] flex items-center justify-center flex-shrink-0">
+                    <i className={`${s.icon} text-sm`} />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold font-['Poppins'] text-[#0044cc] leading-tight">{s.value}</p>
+                    <p className="text-xs text-slate-600 font-medium">{s.label}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
-        <section className="section">
-          <div className="container-lg max-w-5xl mx-auto">
+
+        {/* ── BLOG POSTS GRID ── */}
+        <section className="py-12 sm:py-16">
+          <div className="container-lg">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {ALL_POSTS.map((post, i) => (
-                <Link key={post.slug} href={post.slug} className={`group card hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col ${i === 0 ? 'md:col-span-2 lg:col-span-1' : ''}`}>
-                  <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-4 w-fit">{post.tag}</span>
-                  <h2 className="font-bold text-slate-900 font-['Poppins'] text-base leading-snug mb-3 group-hover:text-blue-700 transition-colors flex-1">{post.title}</h2>
-                  <p className="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {post.airports.map(a => <span key={a} className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">{a}</span>)}
+                <Link
+                  key={post.slug}
+                  href={post.slug}
+                  className="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-[#0044cc]/40 transition-all duration-300 overflow-hidden flex flex-col"
+                >
+                  <div className="relative h-44 overflow-hidden bg-slate-100">
+                    <img
+                      src={getPostThumb(post.slug, i)}
+                      alt={post.title}
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className={`w-full h-full object-cover ${post.slug.includes('mumbai') ? 'object-right' : ''} group-hover:scale-105 transition-transform duration-300`}
+                    />
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-xs text-[#04214d] text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                      {post.tag}
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-slate-400 pt-4 border-t border-slate-100 mt-auto">
-                    <span><i className="far fa-calendar mr-1" />{post.date}</span>
-                    <span><i className="far fa-clock mr-1" />{post.readTime} read</span>
+
+                  <div className="p-6 flex flex-col flex-1">
+                    <h2 className="font-bold text-[#04214d] font-['Poppins'] text-base leading-snug mb-2.5 group-hover:text-[#0044cc] transition-colors">
+                      {post.title}
+                    </h2>
+                    <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed mb-4 line-clamp-3 flex-1">
+                      {post.excerpt}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {post.airports.map(a => (
+                        <span key={a} className="text-[11px] font-semibold bg-[#eef4fc] text-[#0044cc] px-2.5 py-0.5 rounded-full">
+                          {a}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-slate-500 pt-3.5 border-t border-slate-100">
+                      <div className="flex items-center gap-3">
+                        <span><i className="far fa-calendar mr-1 text-[#0044cc]" />{post.date}</span>
+                        <span><i className="far fa-clock mr-1 text-[#0044cc]" />{post.readTime} read</span>
+                      </div>
+                      <span className="w-7 h-7 rounded-full bg-[#eef4fc] text-[#0044cc] group-hover:bg-[#0044cc] group-hover:text-white flex items-center justify-center transition-colors flex-shrink-0">
+                        <i className="fas fa-arrow-right text-[10px]" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="text-xs text-slate-500 mt-2"><i className="fas fa-user-circle mr-1 text-blue-400" />By {post.author}</div>
                 </Link>
               ))}
             </div>
           </div>
         </section>
-        <section className="section-gray">
-          <div className="container-lg max-w-3xl mx-auto text-center">
-            <div className="bg-gradient-to-br from-blue-700 to-slate-800 rounded-3xl p-10 text-white">
-              <i className="fas fa-suitcase-rolling text-4xl text-blue-300 mb-4" />
-              <h2 className="text-2xl font-bold font-['Poppins'] mb-3">Lost Something at an Airport?</h2>
-              <p className="text-blue-200 mb-8">Don&apos;t navigate it alone. WhatsApp ParcelGo Global and our team will handle the entire recovery and delivery process for you.</p>
-              <a href="https://wa.me/918976323555?text=I+lost+an+item+at+the+airport+and+need+help" target="_blank" rel="noopener noreferrer" className="btn-whatsapp text-base px-8 py-4"><i className="fab fa-whatsapp text-xl" /> WhatsApp +91 89763 23555</a>
+
+        {/* ── BOTTOM SUNSET CTA BANNER ── */}
+        <section className="relative min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] flex items-center py-24 sm:py-32 overflow-hidden bg-[#04214d]">
+          <img
+            src="/Modern Airport Departures Terminal Sunset.png"
+            alt="Modern airport departures terminal at sunset"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+
+          <div className="container-lg relative z-10">
+            <div className="relative max-w-3xl mx-auto bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl pt-12 pb-10 px-6 sm:px-12 text-center border border-white/80">
+              <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-[#00338d] border-4 border-white text-white shadow-md flex items-center justify-center">
+                <i className="fas fa-suitcase-rolling text-xl" />
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-['Poppins'] text-[#04214d] mb-3">
+                Lost Something <span className="text-[#0044cc]">at an Airport?</span>
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                Don&apos;t navigate it alone. WhatsApp ParcelGo Global and our team will handle the entire recovery and delivery process for you.
+              </p>
+
+              <a
+                href="https://wa.me/918976323555?text=I+lost+an+item+at+the+airport+and+need+help"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-[#0d8a4e] hover:bg-[#0a7140] text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-colors shadow-lg"
+              >
+                <i className="fab fa-whatsapp text-base" />
+                <span className="border-l border-white/25 pl-3">WhatsApp +91 89763 23555</span>
+                <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+                  <i className="fas fa-arrow-right text-[10px]" />
+                </span>
+              </a>
             </div>
           </div>
         </section>
