@@ -592,6 +592,9 @@ export const NOBAG_CORRIDORS: NobagCorridor[] = [
   },
 ]
 
+
+
+
 export function getNobagCorridorBySlug(slug: string): NobagCorridor | undefined {
   return NOBAG_CORRIDORS.find((c) => c.slug === slug)
 }

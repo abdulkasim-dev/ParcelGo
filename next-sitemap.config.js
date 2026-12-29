@@ -131,3 +131,5 @@ module.exports = {
     await config.transform({ ...config, priority: 0.6, changefreq: 'monthly' }, '/partner-with-us'),
   ],
 }
+
+

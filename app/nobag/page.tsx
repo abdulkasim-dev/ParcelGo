@@ -978,3 +978,6 @@ export default function NobagPage() {
     </div>
   )
 }
+
+
+
