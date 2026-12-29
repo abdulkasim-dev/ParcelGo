@@ -11,7 +11,7 @@ function escapeHtml(val: unknown): string {
 }
 
 async function sendEmail(params: {
-  to: string
+  to: string | string[]
   replyTo?: string
   subject: string
   html: string
@@ -57,7 +57,7 @@ async function sendEmail(params: {
         },
         body: JSON.stringify({
           from,
-          to: [params.to],
+          to: Array.isArray(params.to) ? params.to : [params.to],
           reply_to: params.replyTo,
           subject: params.subject,
           html: params.html,
@@ -99,7 +99,22 @@ export async function POST(req: NextRequest) {
       pricing,
     } = body
 
-    const opsEmail = process.env.OPS_NOTIFY_EMAIL || process.env.SMTP_USER || 'parcelgoglobal@gmail.com'
+    const primaryOpsEmails = (process.env.OPS_NOTIFY_EMAIL || process.env.SMTP_USER || 'parcelgoglobal@gmail.com')
+      .split(',')
+      .map((e) => e.trim())
+      .filter(Boolean)
+    const opsRecipients = Array.from(
+      new Map(
+        [
+          ...primaryOpsEmails,
+          'parcelgoindia@gmail.com',
+          'corporate@parcelgoglobal.com',
+          'parashar@parcelgoglobal.com',
+          'Neelam@parcelgoglobal.com',
+        ].map((e) => [e.toLowerCase(), e])
+      ).values()
+    )
+    const opsReplyTo = primaryOpsEmails[0] || 'parcelgoglobal@gmail.com'
     const rawStatus = String(payment_status).toLowerCase()
     const isPaid = rawStatus === 'completed' || rawStatus === 'success' || rawStatus === 'paid'
     const statusLabel = isPaid
@@ -183,14 +198,14 @@ export async function POST(req: NextRequest) {
       customer?.email
         ? sendEmail({
             to: customer.email,
-            replyTo: opsEmail,
+            replyTo: opsReplyTo,
             subject: `ParcelGo ${statusTag} (${internal_ref}) — ${flight_details?.arrival_airport || 'Airport Handoff'}`,
             html: customerHtml,
             text: textSummary,
           })
         : Promise.resolve(false),
       sendEmail({
-        to: opsEmail,
+        to: opsRecipients,
         replyTo: customer?.email,
         subject: `[NoBag ${internal_ref} · ${statusTag}] ${flight_details?.arrival_airport || ''} · ${flight_details?.arrival_date || ''}`,
         html: opsHtml,
