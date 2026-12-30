@@ -311,6 +311,10 @@ const nextConfig: NextConfig = {
         source: '/sitemap-0.xml',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
+      {
+        source: '/:all*(svg|jpg|jpeg|png|webp|ico)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
     ]
   },
   async rewrites() {

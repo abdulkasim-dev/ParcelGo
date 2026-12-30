@@ -124,6 +124,8 @@ export default function HomePage() {
         <img
           src="/Airport Terminal Panorama with Navy Suitcase.png"
           alt="Airport terminal panorama with navy suitcase"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-[75%_65%] sm:object-[right_65%]"
         />
         <div className="absolute inset-0 bg-slate-950/55 lg:bg-transparent pointer-events-none" />
@@ -219,6 +221,8 @@ export default function HomePage() {
                 <img
                   src="/Freighter Loading at Sunset.png"
                   alt="Freighter aircraft loading cargo at sunset"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 sm:h-64 object-cover"
                 />
               </div>
@@ -264,6 +268,8 @@ export default function HomePage() {
                   <img
                     src={s.image}
                     alt={s.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -302,6 +308,8 @@ export default function HomePage() {
                 <img
                   src="/ParcelGo_Airport_Coverage_Photo_8K.jpg.jpeg"
                   alt="ParcelGo airport lost and found coverage across 17 airports"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 sm:h-60 object-cover"
                 />
               </div>
@@ -491,6 +499,8 @@ export default function HomePage() {
               <img
                 src="/ParcelGo_Travel_Assure_8K.jpg.jpeg"
                 alt="ParcelGo Travel Assure annual travel protection membership"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -532,6 +542,8 @@ export default function HomePage() {
               <img
                 src="/ParcelGo_Partnership_8K.jpg.jpeg"
                 alt="ParcelGo Global airport, airline, and hotel partnerships"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
