@@ -173,6 +173,28 @@ export default function BlogInternationalShippingCalculatorPage() {
               At ParcelGo Global, our pricing integrates directly with DHL tariff networks, letting you calculate real-time, door-to-door shipping rates instantly for over 229 countries.
             </p>
 
+            <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 mt-10 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-blue-300 mb-1">
+                  NoBag by ParcelGo · Travel Lighter
+                </p>
+                <h3 className="text-lg font-bold font-['Poppins'] mb-1">
+                  Shipping suitcases or excess baggage instead of boxes?
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300">
+                  Compare door-to-door luggage delivery corridors from the USA and Canada to India with transparent pricing.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <Link href="/nobag/us-to-india-luggage-delivery" className="px-4 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold hover:bg-blue-50 transition-colors">
+                  USA → India
+                </Link>
+                <Link href="/nobag/canada-to-india-luggage-delivery" className="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold hover:bg-white/20 transition-colors">
+                  Canada → India
+                </Link>
+              </div>
+            </div>
+
             <div className="flex justify-center mt-10">
               <a href="https://wa.me/918976323555?text=I+need+help+calculating+international+shipping+rates" target="_blank" rel="noopener noreferrer" className="btn-whatsapp px-8 py-4 text-lg">
                 <i className="fab fa-whatsapp text-xl" /> WhatsApp to Get an International Price Quote

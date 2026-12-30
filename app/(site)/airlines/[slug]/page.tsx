@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { airlines, getAirlineBySlug } from '@/data/airlines'
+import { airports } from '@/data/airports'
 import FaqAccordion from '@/components/FaqAccordion'
 
 export async function generateStaticParams() {
@@ -29,6 +30,15 @@ export default async function AirlinePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params
   const airline = getAirlineBySlug(slug)
   if (!airline) notFound()
+
+  const hubIatas = airline.hubAirports
+    .map(h => h.match(/\(([A-Z]{3})\)/)?.[1])
+    .filter((code): code is string => Boolean(code))
+  const hubAirportPages = airports.filter(a => hubIatas.includes(a.iata))
+  const peerAirlines = airlines
+    .filter(a => a.slug !== airline.slug)
+    .sort((a, b) => Number(b.country === airline.country) - Number(a.country === airline.country))
+    .slice(0, 6)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -218,6 +228,66 @@ export default async function AirlinePage({ params }: { params: Promise<{ slug: 
                   </div>
                   <div className="lg:col-span-8">
                     <FaqAccordion items={airline.faqs} />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ── HUB AIRPORTS & RELATED AIRLINES CROSS-LINKS ── */}
+            {(hubAirportPages.length > 0 || peerAirlines.length > 0) && (
+              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-10 space-y-8">
+                {hubAirportPages.length > 0 && (
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0044cc] mb-2">Airport Recovery Desks</p>
+                    <div className="w-10 h-[3px] bg-[#ffd60a] rounded-full mb-3" />
+                    <h2 className="text-xl sm:text-2xl font-bold font-['Poppins'] text-[#04214d] mb-4">
+                      {airline.name} Hub Airports &amp; Lost &amp; Found Guides
+                    </h2>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                      {hubAirportPages.map(ap => (
+                        <Link
+                          key={ap.slug}
+                          href={`/airports/${ap.slug}`}
+                          className="p-4 rounded-xl border border-slate-200/80 hover:border-[#0044cc] hover:shadow-sm transition-all flex items-center justify-between gap-3 group"
+                        >
+                          <div className="min-w-0">
+                            <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0044cc] mb-1">
+                              {ap.iata}
+                            </span>
+                            <div className="font-bold text-sm text-[#04214d] group-hover:text-[#0044cc] truncate">
+                              {ap.name}
+                            </div>
+                            <div className="text-xs text-slate-500 truncate">{ap.city}, {ap.country}</div>
+                          </div>
+                          <i className="fas fa-arrow-right text-[#0044cc] text-xs shrink-0" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <h3 className="text-base sm:text-lg font-bold font-['Poppins'] text-[#04214d]">
+                      Other Airline Lost Baggage Guides
+                    </h3>
+                    <Link href="/airlines" className="text-xs font-semibold text-[#0044cc] hover:underline">
+                      View all {airlines.length} airlines →
+                    </Link>
+                  </div>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {peerAirlines.map(peer => (
+                      <Link
+                        key={peer.slug}
+                        href={`/airlines/${peer.slug}`}
+                        className="px-4 py-3 rounded-xl border border-slate-200/80 hover:border-[#0044cc] hover:bg-blue-50/40 transition-all flex items-center justify-between gap-2 text-sm"
+                      >
+                        <span className="font-semibold text-[#04214d] truncate">
+                          {peer.name} ({peer.iata})
+                        </span>
+                        <i className="fas fa-chevron-right text-[10px] text-slate-400 shrink-0" />
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>

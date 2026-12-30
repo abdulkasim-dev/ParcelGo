@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { airports, getAirportBySlug } from '@/data/airports'
+import { airlines } from '@/data/airlines'
 import FaqAccordion from '@/components/FaqAccordion'
 
 const AIRPORT_IMAGES: Record<string, string> = {
@@ -71,6 +72,17 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
 
   const relatedAirports = [...sameCountryAirports, ...sameRegionAirports, ...globalHubs]
     .filter((a, idx, arr) => arr.findIndex(x => x.slug === a.slug) === idx)
+    .slice(0, 6)
+
+  const hubAirlines = airlines.filter(al =>
+    al.hubAirports.some(h => h.includes(`(${airport.iata})`))
+  )
+  const countryAirlines = airlines.filter(al => al.country === airport.country)
+  const majorCarriers = airlines.filter(al =>
+    ['emirates', 'qatar-airways', 'british-airways', 'lufthansa', 'air-india', 'indigo', 'singapore-airlines'].includes(al.slug)
+  )
+  const relatedAirlines = [...hubAirlines, ...countryAirlines, ...majorCarriers]
+    .filter((al, idx, arr) => arr.findIndex(x => x.slug === al.slug) === idx)
     .slice(0, 6)
 
   const schema = {
@@ -404,6 +416,38 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
                 )
               })}
             </div>
+
+            {relatedAirlines.length > 0 && (
+              <div className="mt-10 pt-8 border-t border-slate-200/70">
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#04214d] font-['Poppins']">
+                    Airline Baggage Desks at {airport.name} ({airport.iata})
+                  </h3>
+                  <Link href="/airlines" className="text-xs font-semibold text-[#0044cc] hover:underline">
+                    All {airlines.length} airlines →
+                  </Link>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  {relatedAirlines.map(al => (
+                    <Link
+                      key={al.slug}
+                      href={`/airlines/${al.slug}`}
+                      className="px-4 py-3.5 rounded-xl border border-slate-200/80 hover:border-[#0044cc] hover:bg-blue-50/40 transition-all flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-bold text-sm text-[#04214d] truncate">
+                          {al.name} ({al.iata})
+                        </div>
+                        <div className="text-xs text-slate-500 truncate">
+                          {al.baggageSystem} PIR · Lost Baggage Guide
+                        </div>
+                      </div>
+                      <i className="fas fa-arrow-right text-[#0044cc] text-xs shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
